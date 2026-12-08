@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261208-hotel-pages-v1";
+const buildStamp = "20261208-hotel-pages-v2";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -308,7 +308,7 @@ const visibleRoutes = catalog.routes.filter((route) => route.available && !route
 // ---- Hotel transfer pages -------------------------------------------------
 const hotels = JSON.parse(fs.readFileSync(path.join(root, "data/hotels.json"), "utf8"))
   .filter((hotel) => catalog.routes.some((route) => route.id === hotel.route && route.available && route.prices?.["standard-sedan"]));
-const hotelLanguages = ["en", "de", "ru"];
+const hotelLanguages = ["en", "de", "pl", "ru", "nl"];
 
 const hotelCopy = {
   en: {
@@ -376,6 +376,72 @@ const hotelCopy = {
     routeBlockH: "Beliebte Hotels auf dieser Strecke",
     book: "Preis prüfen & buchen",
     perVehicle: "pro Fahrzeug"
+  },
+  pl: {
+    hubPath: "/pl/transfery-do-hoteli-antalya/",
+    path: (slug) => `/pl/transfer-lotnisko-antalya-${slug}/`,
+    hubTitle: "Transfer z lotniska Antalya do hotelu | Ceny według hotelu | AYT Ride",
+    hubDescription: "Znajdź swój hotel i sprawdź stałą cenę prywatnego transferu z lotniska Antalya (AYT) do Lary, Beleku, Kemeru, Side i Alanyi.",
+    hubH1: "Transfer z lotniska Antalya do hotelu — znajdź swój hotel",
+    hubIntro: "Wybierz hotel, aby zobaczyć cenę, czas przejazdu i formularz rezerwacji. Ceny dotyczą całego pojazdu, a nie osoby.",
+    title: (h, r) => `Transfer lotnisko Antalya – ${h.name} | od ${r.prices["standard-sedan"]} € | AYT Ride`,
+    description: (h, r) => `Prywatny transfer z lotniska Antalya (AYT) do hotelu ${h.name} (${h.area}): ok. ${r.distanceKm} km, ~${r.durationMin} min. Sedan od ${r.prices["standard-sedan"]} €, VIP Van od ${r.prices["vip-van"]} € za pojazd. Płatność po przejeździe.`,
+    h1: (h) => `Transfer z lotniska Antalya do hotelu ${h.name} — prywatnie, stała cena`,
+    intro: (h, r) => `Zarezerwuj prywatny transfer z lotniska Antalya (AYT) bezpośrednio do hotelu ${h.name} (${h.area}). Trasa ma około ${r.distanceKm} km i zwykle trwa około ${r.durationMin} minut, zależnie od ruchu. Cena jest stała za cały pojazd, a płacisz po przejeździe.`,
+    factsH: "Transfer w skrócie",
+    distance: "Odległość", time: "Typowy czas", sedan: "Standard Sedan (do 3 osób)", vip: "VIP Van (do 6 osób)",
+    meetH: "Jak wygląda odbiór na lotnisku",
+    meet: (h) => `Podaj numer lotu przy rezerwacji. Kierowca dostosowuje się do faktycznej godziny przylotu, czeka przy wyjściu z hali przylotów i zawozi Cię prosto do hotelu ${h.name}. Dokładne miejsce spotkania potwierdzamy przez WhatsApp.`,
+    returnH: "Transfer powrotny z hotelu na lotnisko",
+    returnP: (h) => `Transfer powrotny z hotelu ${h.name} na lotnisko Antalya możesz dodać w tej samej rezerwacji. Godzinę odbioru z hotelu ustalimy z Tobą na podstawie godziny lotu.`,
+    faqH: "Pytania o transfer do tego hotelu",
+    faq: (h, r) => [
+      [`Ile trwa transfer z lotniska Antalya do hotelu ${h.name}?`, `Zwykle około ${r.durationMin} minut na trasie około ${r.distanceKm} km, zależnie od ruchu.`],
+      [`Ile kosztuje prywatny transfer do hotelu ${h.name}?`, `Standard Sedan kosztuje ${r.prices["standard-sedan"]} €, a VIP Van ${r.prices["vip-van"]} € za cały pojazd w jedną stronę.`],
+      ["Czy trzeba płacić z góry?", "Nie. Płatność po przejeździe, chyba że ustalono inaczej."],
+      ["Co jeśli lot się opóźni?", "Dzięki numerowi lotu odbiór jest planowany według faktycznej godziny przylotu."],
+      ["Czy jest fotelik dziecięcy?", "Tak. Podaj liczbę fotelików w formularzu rezerwacji."]
+    ],
+    nearbyH: (h) => `Inne hotele: ${h.area}`,
+    routeLink: (r) => `Wszystkie transfery: ${r.destination}`,
+    hubLink: "Znajdź inny hotel",
+    disclaimer: (h) => `AYT Ride jest niezależnym serwisem prywatnych transferów i nie jest powiązany z hotelem ${h.name}.`,
+    routeBlockH: "Popularne hotele na tej trasie",
+    book: "Sprawdź cenę i zarezerwuj",
+    perVehicle: "za pojazd"
+  },
+  nl: {
+    hubPath: "/nl/hoteltransfer-antalya/",
+    path: (slug) => `/nl/antalya-airport-${slug}-transfer/`,
+    hubTitle: "Hoteltransfer Antalya Airport | Vaste prijzen per hotel | AYT Ride",
+    hubDescription: "Vind uw hotel en bekijk de vaste prijs voor een privétransfer van Antalya Airport (AYT) naar Lara, Belek, Kemer, Side en Alanya.",
+    hubH1: "Hoteltransfer vanaf Antalya Airport — vind uw hotel",
+    hubIntro: "Kies uw hotel om prijs, reistijd en boekingsformulier te zien. Prijzen gelden per voertuig, niet per persoon.",
+    title: (h, r) => `Antalya Airport naar ${h.name} transfer | vanaf €${r.prices["standard-sedan"]} | AYT Ride`,
+    description: (h, r) => `Privétransfer van Antalya Airport (AYT) naar ${h.name} in ${h.area}: ca. ${r.distanceKm} km, ~${r.durationMin} min. Sedan vanaf €${r.prices["standard-sedan"]}, VIP Van vanaf €${r.prices["vip-van"]} per voertuig. Betalen na de rit.`,
+    h1: (h) => `Transfer Antalya Airport naar ${h.name} — privé, vaste prijs`,
+    intro: (h, r) => `Boek een privétransfer van Antalya Airport (AYT) rechtstreeks naar ${h.name} in ${h.area}. De rit is ongeveer ${r.distanceKm} km en duurt meestal zo'n ${r.durationMin} minuten, afhankelijk van het verkeer. De prijs geldt voor het hele voertuig en u betaalt na de rit.`,
+    factsH: "Transfer in het kort",
+    distance: "Afstand", time: "Gebruikelijke reistijd", sedan: "Standard Sedan (tot 3)", vip: "VIP Van (tot 6)",
+    meetH: "Zo werkt het ophalen op de luchthaven",
+    meet: (h) => `Geef bij het boeken uw vluchtnummer door. De chauffeur houdt rekening met uw werkelijke aankomsttijd, wacht bij de uitgang van de aankomsthal en rijdt u direct naar ${h.name}. Het exacte ontmoetingspunt bevestigen we via WhatsApp.`,
+    returnH: "Retourtransfer van het hotel naar de luchthaven",
+    returnP: (h) => `De terugrit van ${h.name} naar Antalya Airport kunt u in dezelfde boeking toevoegen. De ophaaltijd bij het hotel stemmen we af op uw vluchttijd.`,
+    faqH: "Vragen over deze hoteltransfer",
+    faq: (h, r) => [
+      [`Hoe lang duurt de transfer van Antalya Airport naar ${h.name}?`, `Meestal ongeveer ${r.durationMin} minuten voor zo'n ${r.distanceKm} km, afhankelijk van het verkeer.`],
+      [`Wat kost een privétransfer naar ${h.name}?`, `De Standard Sedan kost €${r.prices["standard-sedan"]} en de VIP Van €${r.prices["vip-van"]} voor het hele voertuig, enkele reis.`],
+      ["Moet ik vooraf betalen?", "Nee. U betaalt na de rit, tenzij anders afgesproken."],
+      ["Wat als mijn vlucht vertraagd is?", "Met uw vluchtnummer wordt het ophalen afgestemd op de werkelijke aankomsttijd."],
+      ["Is er een kinderzitje?", "Ja. Geef het aantal kinderzitjes op in het boekingsformulier."]
+    ],
+    nearbyH: (h) => `Andere hotels in ${h.area}`,
+    routeLink: (r) => `Alle transfers naar ${r.destination}`,
+    hubLink: "Ander hotel zoeken",
+    disclaimer: (h) => `AYT Ride is een onafhankelijke privétransferdienst en is niet verbonden aan ${h.name}.`,
+    routeBlockH: "Populaire hotels op deze route",
+    book: "Prijs bekijken en boeken",
+    perVehicle: "per voertuig"
   },
   ru: {
     hubPath: "/ru/transfer-v-oteli-antalii/",
@@ -870,7 +936,7 @@ function footer(language) {
         ${priorityRouteLinks}
         <a href="mailto:${catalog.business.bookingEmail}">${catalog.business.bookingEmail}</a>
         <a href="https://wa.me/${catalog.business.whatsapp}" target="_blank" rel="noopener">WhatsApp ${catalog.business.displayWhatsapp}</a>
-        <a href="${(hotelCopy[language] || hotelCopy.en).hubPath}">${language === "de" ? "Hoteltransfers" : language === "ru" ? "Трансфер в отели" : "Hotel transfers"}</a>
+        <a href="${(hotelCopy[language] || hotelCopy.en).hubPath}">${({ de: "Hoteltransfers", ru: "Трансфер в отели", pl: "Transfery do hoteli", nl: "Hoteltransfers" })[language] || "Hotel transfers"}</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy</a>
