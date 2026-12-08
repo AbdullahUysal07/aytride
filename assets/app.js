@@ -930,6 +930,8 @@
     });
 
     ["passengers", "luggage", "childSeats"].forEach((key) => setCounter(key, state[key]));
+    const pageHotel = document.body.dataset.hotelName;
+    if (pageHotel && e.hotelAddress && !e.hotelAddress.value) e.hotelAddress.value = pageHotel;
     const pageRoute = document.body.dataset.routeId;
     if (pageRoute) aytEvent("view_route", { language: lang(), route: pageRoute });
     update();

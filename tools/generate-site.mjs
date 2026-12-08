@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261016-seo-content-v1";
+const buildStamp = "20261208-hotel-pages-v1";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -305,6 +305,303 @@ const routeLanguages = Object.keys(languages);
 const commercialRoutes = catalog.routes.filter((route) => route.slugs?.en);
 const visibleRoutes = catalog.routes.filter((route) => route.available && !route.quoteOnly);
 
+// ---- Hotel transfer pages -------------------------------------------------
+const hotels = JSON.parse(fs.readFileSync(path.join(root, "data/hotels.json"), "utf8"))
+  .filter((hotel) => catalog.routes.some((route) => route.id === hotel.route && route.available && route.prices?.["standard-sedan"]));
+const hotelLanguages = ["en", "de", "ru"];
+
+const hotelCopy = {
+  en: {
+    hubPath: "/antalya-hotel-transfers/",
+    path: (slug) => `/antalya-airport-to-${slug}-transfer/`,
+    hubTitle: "Antalya Airport Hotel Transfers | Fixed Prices by Hotel | AYT Ride",
+    hubDescription: "Find your hotel and see the fixed private transfer price from Antalya Airport (AYT) to Lara, Belek, Kemer, Side and Alanya resorts.",
+    hubH1: "Antalya Airport hotel transfers — Find your hotel",
+    hubIntro: "Choose your hotel to see the private transfer price, typical journey time and booking form. Prices are per vehicle, not per person.",
+    title: (h, r) => `Antalya Airport to ${h.name} Transfer | From €${r.prices["standard-sedan"]} | AYT Ride`,
+    description: (h, r) => `Private transfer from Antalya Airport (AYT) to ${h.name} in ${h.area}: about ${r.distanceKm} km, ~${r.durationMin} min. Sedan from €${r.prices["standard-sedan"]}, VIP van from €${r.prices["vip-van"]} per vehicle. Pay on arrival.`,
+    h1: (h) => `Antalya Airport to ${h.name} Transfer — Private, Fixed Price`,
+    intro: (h, r) => `Book a private transfer from Antalya Airport (AYT) directly to ${h.name} in ${h.area}. The drive is about ${r.distanceKm} km and usually takes around ${r.durationMin} minutes, depending on traffic. The price is fixed for the whole vehicle and you pay after the ride.`,
+    factsH: "Transfer at a glance",
+    distance: "Distance", time: "Typical time", sedan: "Standard Sedan (up to 3)", vip: "VIP Van (up to 6)",
+    meetH: "How the pickup at Antalya Airport works",
+    meet: (h) => `Send your flight number with the booking. The driver follows your arrival time, meets you at the arrivals exit and drives you straight to ${h.name}. The exact meeting point is confirmed on WhatsApp before your trip.`,
+    returnH: "Return transfer from the hotel to the airport",
+    returnP: (h) => `You can add the return trip from ${h.name} to Antalya Airport in the same booking. We confirm the hotel pickup time with you based on your flight time.`,
+    faqH: "Questions about this hotel transfer",
+    faq: (h, r) => [
+      [`How long is the transfer from Antalya Airport to ${h.name}?`, `Usually around ${r.durationMin} minutes for about ${r.distanceKm} km. Night arrivals are often faster; summer afternoons can be slower.`],
+      [`How much is a private transfer to ${h.name}?`, `The Standard Sedan is €${r.prices["standard-sedan"]} and the VIP Van is €${r.prices["vip-van"]} for the whole vehicle, one way.`],
+      ["Do I pay in advance?", "No online payment is needed. You pay after the ride unless another arrangement is confirmed."],
+      ["What if my flight is delayed?", "Add your flight number. The pickup is planned around the real arrival time, so a delay does not mean a missed transfer."],
+      ["Can I get a child seat?", "Yes. Add the number of child seats in the booking form."]
+    ],
+    nearbyH: (h) => `Other hotels in ${h.area}`,
+    routeLink: (r) => `All transfers to ${r.destination}`,
+    hubLink: "Find another hotel",
+    disclaimer: (h) => `AYT Ride is an independent private transfer service and is not affiliated with ${h.name}.`,
+    routeBlockH: "Popular hotels on this route",
+    book: "Check price & book",
+    perVehicle: "per vehicle"
+  },
+  de: {
+    hubPath: "/de/hotel-transfer-antalya/",
+    path: (slug) => `/de/flughafen-antalya-${slug}-transfer/`,
+    hubTitle: "Hoteltransfer Flughafen Antalya | Festpreise nach Hotel | AYT Ride",
+    hubDescription: "Finden Sie Ihr Hotel und sehen Sie den Festpreis für den privaten Transfer vom Flughafen Antalya (AYT) nach Lara, Belek, Kemer, Side und Alanya.",
+    hubH1: "Hoteltransfer ab Flughafen Antalya — Hotel finden",
+    hubIntro: "Wählen Sie Ihr Hotel, um Preis, Fahrzeit und Buchungsformular zu sehen. Die Preise gelten pro Fahrzeug, nicht pro Person.",
+    title: (h, r) => `Flughafen Antalya – ${h.name} Transfer | ab ${r.prices["standard-sedan"]} € | AYT Ride`,
+    description: (h, r) => `Privater Transfer vom Flughafen Antalya (AYT) zum ${h.name} in ${h.area}: ca. ${r.distanceKm} km, ~${r.durationMin} Min. Sedan ab ${r.prices["standard-sedan"]} €, VIP Van ab ${r.prices["vip-van"]} € pro Fahrzeug. Zahlung nach der Fahrt.`,
+    h1: (h) => `Transfer Flughafen Antalya – ${h.name} — Privat zum Festpreis`,
+    intro: (h, r) => `Buchen Sie einen privaten Transfer vom Flughafen Antalya (AYT) direkt zum ${h.name} in ${h.area}. Die Strecke ist etwa ${r.distanceKm} km lang und dauert meist rund ${r.durationMin} Minuten. Der Preis gilt für das ganze Fahrzeug, bezahlt wird nach der Fahrt.`,
+    factsH: "Transfer auf einen Blick",
+    distance: "Entfernung", time: "Übliche Fahrzeit", sedan: "Standard Sedan (bis 3)", vip: "VIP Van (bis 6)",
+    meetH: "So läuft die Abholung am Flughafen",
+    meet: (h) => `Geben Sie bei der Buchung Ihre Flugnummer an. Der Fahrer richtet sich nach Ihrer Ankunftszeit, trifft Sie am Ausgang der Ankunftshalle und fährt Sie direkt zum ${h.name}. Den genauen Treffpunkt bestätigen wir per WhatsApp.`,
+    returnH: "Rücktransfer vom Hotel zum Flughafen",
+    returnP: (h) => `Den Rücktransfer vom ${h.name} zum Flughafen Antalya können Sie in derselben Buchung hinzufügen. Die genaue Abholzeit stimmen wir mit Ihnen ab.`,
+    faqH: "Fragen zu diesem Hoteltransfer",
+    faq: (h, r) => [
+      [`Wie lange dauert der Transfer vom Flughafen Antalya zum ${h.name}?`, `Meist etwa ${r.durationMin} Minuten für rund ${r.distanceKm} km, je nach Verkehr.`],
+      [`Was kostet der Privattransfer zum ${h.name}?`, `Standard Sedan ${r.prices["standard-sedan"]} €, VIP Van ${r.prices["vip-van"]} € – pro Fahrzeug, einfache Fahrt.`],
+      ["Muss ich im Voraus bezahlen?", "Nein. Bezahlt wird nach der Fahrt, sofern nichts anderes vereinbart ist."],
+      ["Was passiert bei Flugverspätung?", "Mit Ihrer Flugnummer wird die Abholung an die tatsächliche Ankunftszeit angepasst."],
+      ["Gibt es Kindersitze?", "Ja. Geben Sie die Anzahl der Kindersitze im Buchungsformular an."]
+    ],
+    nearbyH: (h) => `Weitere Hotels in ${h.area}`,
+    routeLink: (r) => `Alle Transfers nach ${r.destination}`,
+    hubLink: "Anderes Hotel finden",
+    disclaimer: (h) => `AYT Ride ist ein unabhängiger privater Transferdienst und steht in keiner Verbindung zum ${h.name}.`,
+    routeBlockH: "Beliebte Hotels auf dieser Strecke",
+    book: "Preis prüfen & buchen",
+    perVehicle: "pro Fahrzeug"
+  },
+  ru: {
+    hubPath: "/ru/transfer-v-oteli-antalii/",
+    path: (slug) => `/ru/transfer-aeroport-antaliya-${slug}/`,
+    hubTitle: "Трансфер из аэропорта Антальи в отель | Цены по отелям | AYT Ride",
+    hubDescription: "Найдите свой отель и узнайте фиксированную цену частного трансфера из аэропорта Антальи (AYT) в Лару, Белек, Кемер, Сиде и Аланью.",
+    hubH1: "Трансфер из аэропорта Антальи в отель — найдите свой отель",
+    hubIntro: "Выберите отель, чтобы увидеть цену, время в пути и форму бронирования. Цена указана за автомобиль, а не за человека.",
+    title: (h, r) => `Трансфер аэропорт Анталья – ${h.name} | от ${r.prices["standard-sedan"]} € | AYT Ride`,
+    description: (h, r) => `Частный трансфер из аэропорта Антальи (AYT) в ${h.name} (${h.area}): около ${r.distanceKm} км, ~${r.durationMin} мин. Седан от ${r.prices["standard-sedan"]} €, VIP Van от ${r.prices["vip-van"]} € за автомобиль. Оплата после поездки.`,
+    h1: (h) => `Трансфер из аэропорта Антальи в ${h.name} — частный, по фиксированной цене`,
+    intro: (h, r) => `Закажите частный трансфер из аэропорта Антальи (AYT) прямо в ${h.name} (${h.area}). Расстояние около ${r.distanceKm} км, дорога обычно занимает около ${r.durationMin} минут. Цена фиксирована за весь автомобиль, оплата после поездки.`,
+    factsH: "Трансфер кратко",
+    distance: "Расстояние", time: "Время в пути", sedan: "Standard Sedan (до 3)", vip: "VIP Van (до 6)",
+    meetH: "Как проходит встреча в аэропорту",
+    meet: (h) => `Укажите номер рейса при бронировании. Водитель ориентируется на фактическое время прилёта, встречает вас у выхода из зоны прилёта и везёт прямо в ${h.name}. Точное место встречи подтверждаем в WhatsApp.`,
+    returnH: "Обратный трансфер из отеля в аэропорт",
+    returnP: (h) => `Обратный трансфер из ${h.name} в аэропорт Антальи можно добавить в ту же заявку. Точное время выезда согласуем с вами.`,
+    faqH: "Вопросы о трансфере в этот отель",
+    faq: (h, r) => [
+      [`Сколько ехать из аэропорта Антальи до ${h.name}?`, `Обычно около ${r.durationMin} минут, примерно ${r.distanceKm} км, в зависимости от трафика.`],
+      [`Сколько стоит частный трансфер в ${h.name}?`, `Standard Sedan — ${r.prices["standard-sedan"]} €, VIP Van — ${r.prices["vip-van"]} € за автомобиль в одну сторону.`],
+      ["Нужно ли платить заранее?", "Нет. Оплата после поездки, если не согласовано иное."],
+      ["Что если рейс задержится?", "По номеру рейса встреча планируется на фактическое время прилёта."],
+      ["Есть ли детские кресла?", "Да. Укажите количество детских кресел в форме бронирования."]
+    ],
+    nearbyH: (h) => `Другие отели: ${h.area}`,
+    routeLink: (r) => `Все трансферы: ${r.destination}`,
+    hubLink: "Найти другой отель",
+    disclaimer: (h) => `AYT Ride — независимый сервис частных трансферов и не связан с ${h.name}.`,
+    routeBlockH: "Популярные отели на этом маршруте",
+    book: "Узнать цену и забронировать",
+    perVehicle: "за автомобиль"
+  }
+};
+
+function hotelRoute(hotel) {
+  return catalog.routes.find((route) => route.id === hotel.route);
+}
+
+function hotelPath(hotel, language) {
+  return hotelCopy[language].path(hotel.slug);
+}
+
+function altHotelTags(pathFor) {
+  return hotelLanguages.map((code) => {
+    const regional = code === "en" ? "en-GB" : `${code}-${code.toUpperCase()}`;
+    const href = `${catalog.baseUrl}${pathFor(code)}`;
+    return `<link rel="alternate" hreflang="${code}" href="${href}">
+  <link rel="alternate" hreflang="${regional}" href="${href}">`;
+  }).join("\n  ") + `\n  <link rel="alternate" hreflang="x-default" href="${catalog.baseUrl}${pathFor("en")}">`;
+}
+
+function hotelHead(language, title, description, url, alternates, schema, image) {
+  const l = languages[language];
+  return `<!doctype html>
+<html lang="${language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${url}">
+  <meta property="og:locale" content="${l.locale}">
+  <meta property="og:image" content="${catalog.baseUrl}${image || "/assets/ayt-ride-transfer.jpg"}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="${url}">
+  ${alternates}
+  <link rel="icon" type="image/svg+xml" href="${favicon()}">
+  <link rel="stylesheet" href="/assets/site.css?v=${buildStamp}">
+  <script src="/assets/catalog.js?v=${buildStamp}"></script>
+  <script type="application/ld+json">${schema}</script>
+</head>`;
+}
+
+function hotelSchema(hotel, route, language) {
+  const t = hotelCopy[language];
+  const url = `${catalog.baseUrl}${hotelPath(hotel, language)}`;
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "AYT Ride", item: `${catalog.baseUrl}${languages[language].homePath}` },
+          { "@type": "ListItem", position: 2, name: t.hubH1.split("—")[0].trim(), item: `${catalog.baseUrl}${t.hubPath}` },
+          { "@type": "ListItem", position: 3, name: hotel.name, item: url }
+        ]
+      },
+      {
+        "@type": "Service",
+        name: t.h1(hotel).split("—")[0].trim(),
+        url,
+        serviceType: "Private airport transfer",
+        provider: { "@type": "Organization", name: "AYT Ride", url: catalog.baseUrl, telephone: `+${catalog.business.whatsapp}` },
+        areaServed: ["Antalya Airport (AYT)", hotel.area],
+        offers: Object.entries(route.prices).map(([vehicleId, price]) => ({
+          "@type": "Offer",
+          name: `${catalog.vehicles.find((item) => item.id === vehicleId)?.name || vehicleId} – ${hotel.name}`,
+          priceCurrency: catalog.currency,
+          price,
+          availability: "https://schema.org/InStock"
+        }))
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faq(hotel, route).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }))
+      }
+    ]
+  }, null, 2);
+}
+
+function hotelPage(hotel, language) {
+  const route = hotelRoute(hotel);
+  const t = hotelCopy[language];
+  const l = languages[language];
+  const url = `${catalog.baseUrl}${hotelPath(hotel, language)}`;
+  const nearby = hotels.filter((item) => item.slug !== hotel.slug && (item.route === hotel.route || item.area === hotel.area)).slice(0, 8);
+  const routeHref = routePath(route, language) || routePath(route, "en");
+  return `${hotelHead(language, t.title(hotel, route), t.description(hotel, route), url, altHotelTags((code) => hotelPath(hotel, code)), hotelSchema(hotel, route, language), route.image)}
+<body data-route-id="${route.id}" data-hotel-name="${escapeHtml(hotel.name)}">
+${header(language)}
+  <main>
+    <section class="page-hero route-hero">
+      <div class="shell route-hero-grid">
+        <div class="route-hero-copy">
+          <p class="eyebrow">${escapeHtml(l.eyebrow)}</p>
+          <h1>${escapeHtml(t.h1(hotel))}</h1>
+          <p>${escapeHtml(t.intro(hotel, route))}</p>
+          ${routeVisual(route)}
+          <div class="route-price-band">
+            <span><small>Standard Sedan</small><strong>${money(route.prices["standard-sedan"])} TOTAL</strong></span>
+            <span><small>VIP Van</small><strong>${money(route.prices["vip-van"])} TOTAL</strong></span>
+            <span><small>${escapeHtml(t.distance)}</small><strong>${route.distanceKm} km / ${route.durationMin} min</strong></span>
+          </div>
+        </div>
+        ${bookingForm(language, route.id)}
+      </div>
+    </section>
+    <section class="article-wrap">
+      <article class="article route-article">
+        <section class="route-facts" aria-label="${escapeHtml(t.factsH)}">
+          <h2>${escapeHtml(t.factsH)}</h2>
+          <div class="route-price-band">
+            <span><small>${escapeHtml(t.distance)}</small><strong>~${route.distanceKm} km</strong></span>
+            <span><small>${escapeHtml(t.time)}</small><strong>~${route.durationMin} min</strong></span>
+            <span><small>${escapeHtml(t.sedan)}</small><strong>${money(route.prices["standard-sedan"])}</strong></span>
+            <span><small>${escapeHtml(t.vip)}</small><strong>${money(route.prices["vip-van"])}</strong></span>
+          </div>
+        </section>
+        <h2>${escapeHtml(t.meetH)}</h2>
+        <p>${escapeHtml(t.meet(hotel))}</p>
+        <h2>${escapeHtml(t.returnH)}</h2>
+        <p>${escapeHtml(t.returnP(hotel))}</p>
+        ${routeConversionBlocks(language)}
+        <h2>${escapeHtml(t.faqH)}</h2>
+        <div class="faq-grid single">
+          ${t.faq(hotel, route).map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}
+        </div>
+        ${nearby.length ? `<h2>${escapeHtml(t.nearbyH(hotel))}</h2>
+        <div class="adjacent-links">${nearby.map((item) => `<a href="${hotelPath(item, language)}">${escapeHtml(item.name)}</a>`).join("")}</div>` : ""}
+        <div class="adjacent-links"><a href="${routeHref}">${escapeHtml(t.routeLink(route))}</a><a href="${t.hubPath}">${escapeHtml(t.hubLink)}</a></div>
+        <p><small>${escapeHtml(t.disclaimer(hotel))}</small></p>
+      </article>
+    </section>
+  </main>
+${footer(language)}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js?v=${buildStamp}"></script>
+</body>
+</html>`;
+}
+
+function hotelHubPage(language) {
+  const t = hotelCopy[language];
+  const url = `${catalog.baseUrl}${t.hubPath}`;
+  const groups = new Map();
+  hotels.forEach((hotel) => {
+    const route = hotelRoute(hotel);
+    const key = route.destination;
+    if (!groups.has(key)) groups.set(key, { route, items: [] });
+    groups.get(key).items.push(hotel);
+  });
+  const schema = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: t.hubH1,
+    itemListElement: hotels.map((hotel, index) => ({ "@type": "ListItem", position: index + 1, name: hotel.name, url: `${catalog.baseUrl}${hotelPath(hotel, language)}` }))
+  }, null, 2);
+  return `${hotelHead(language, t.hubTitle, t.hubDescription, url, altHotelTags((code) => hotelCopy[code].hubPath), schema)}
+<body>
+${header(language)}
+  <main>
+    <section class="page-hero"><div class="shell"><p class="eyebrow">${escapeHtml(languages[language].eyebrow)}</p><h1>${heroTitleMarkup(t.hubH1)}</h1><p>${escapeHtml(t.hubIntro)}</p></div></section>
+    <section class="article-wrap">
+      <article class="article route-article">
+        ${[...groups.values()].map(({ route, items }) => `<h2>${escapeHtml(route.destination)} — ${money(route.prices["standard-sedan"])} ${escapeHtml(t.perVehicle)}</h2>
+        <div class="adjacent-links">${items.map((hotel) => `<a href="${hotelPath(hotel, language)}">${escapeHtml(hotel.name)}</a>`).join("")}</div>`).join("\n        ")}
+        <p><a class="primary-btn" href="${languages[language].homePath}#booking">${escapeHtml(t.book)}</a></p>
+      </article>
+    </section>
+  </main>
+${footer(language)}
+  <script src="/assets/app.js?v=${buildStamp}"></script>
+</body>
+</html>`;
+}
+
+function routeHotelLinks(route, language) {
+  const copyLang = hotelCopy[language] ? language : "en";
+  const t = hotelCopy[copyLang];
+  const items = hotels.filter((hotel) => hotel.route === route.id || (route.id === "lara" && hotel.route === "kundu") || (route.id === "side" && ["manavgat", "colakli"].includes(hotel.route)) || (route.id === "kemer" && ["beldibi", "goynuk", "tekirova"].includes(hotel.route)) || (route.id === "alanya" && ["okurcalar", "avsallar", "turkler"].includes(hotel.route)));
+  if (!items.length) return "";
+  return `<h2>${escapeHtml(t.routeBlockH)}</h2>
+        <div class="adjacent-links">${items.slice(0, 12).map((hotel) => `<a href="${hotelPath(hotel, copyLang)}">${escapeHtml(hotel.name)}</a>`).join("")}<a href="${t.hubPath}">${escapeHtml(t.hubLink)}</a></div>`;
+}
+
+function hotelUrls() {
+  return hotelLanguages.flatMap((language) => [hotelCopy[language].hubPath, ...hotels.map((hotel) => hotelPath(hotel, language))]);
+}
+// ---------------------------------------------------------------------------
+
 function routeLanguagesFor(route) {
   return routeLanguages.filter((language) => route.slugs?.[language] && route.content?.[language]);
 }
@@ -573,6 +870,7 @@ function footer(language) {
         ${priorityRouteLinks}
         <a href="mailto:${catalog.business.bookingEmail}">${catalog.business.bookingEmail}</a>
         <a href="https://wa.me/${catalog.business.whatsapp}" target="_blank" rel="noopener">WhatsApp ${catalog.business.displayWhatsapp}</a>
+        <a href="${(hotelCopy[language] || hotelCopy.en).hubPath}">${language === "de" ? "Hoteltransfers" : language === "ru" ? "Трансфер в отели" : "Hotel transfers"}</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy</a>
@@ -1123,6 +1421,7 @@ ${header(language)}
         <div class="faq-grid single">
           ${page.faq.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join("")}
         </div>
+        ${routeHotelLinks(route, language)}
         <h2>${article.nearbyH}</h2>
         <div class="adjacent-links">${adjacentRoutes(route, language)}</div>
       </article>
@@ -1387,6 +1686,7 @@ function sitemap() {
     "/ru/taksi-ili-chastnyy-transfer-aeroport-antaliya/",
     "/nl/antalya-airport-transfer-prijzen/",
     "/nl/antalya-airport-taxi-of-prive-transfer/",
+    ...hotelUrls(),
     "/blog/",
     ...blogPosts.map((post) => `/blog/${post.slug}/`),
     "/blog/antalya-airport-to-alanya-distance-transfer-time/",
@@ -1493,6 +1793,11 @@ ${footer("en")}
   <script src="/assets/app.js?v=${buildStamp}"></script>
 </body>
 </html>`);
+
+hotelLanguages.forEach((language) => {
+  write(`${hotelCopy[language].hubPath.slice(1)}index.html`, hotelHubPage(language));
+  hotels.forEach((hotel) => write(`${hotelPath(hotel, language).slice(1)}index.html`, hotelPage(hotel, language)));
+});
 
 write("sitemap.xml", sitemap());
 write("robots.txt", `User-agent: *
