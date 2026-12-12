@@ -5312,3 +5312,7 @@ textarea:hover,
   .fare-overlay h3, .fare-card:nth-child(-n+2) .fare-overlay h3 { font-size: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) { .fare-media img { transition: none; } .fare-card:hover .fare-media img { transform: none; } }
+@media (min-width: 641px) and (max-width: 980px) {
+  .fare-card:last-child:nth-child(odd) { flex-direction: row; }
+  .fare-card:last-child:nth-child(odd) .fare-media { flex: 0 0 50%; aspect-ratio: auto; min-height: 260px; }
+}
