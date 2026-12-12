@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="nl-NL" href="https://aytride.com/nl/">
   <link rel="alternate" hreflang="x-default" href="https://aytride.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/site.css?v=20261212-cash-v1">
-  <script src="/assets/catalog.js?v=20261212-cash-v1"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261212-cards-v1">
+  <script src="/assets/catalog.js?v=20261212-cards-v1"></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -331,59 +331,99 @@
           </div>
           <p class="section-copy">Porównaj ceny Sedan i VIP Van dla najczęściej wybieranych tras.</p>
         </div>
-        <div class="fare-board" id="routeGrid" data-static-board>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Antalya miasto i Lara</h3>
-            <p>14–25 km · 20–35 min</p>
+        <div class="fare-grid" id="routeGrid" data-static-board>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/lara-kundu.jpg" alt="Antalya miasto i Lara" loading="lazy" width="720" height="420">
+            <span class="fare-badge">od €27</span>
+            <div class="fare-overlay">
+              <h3>Antalya miasto i Lara</h3>
+              <p>14–25 km · 20–35 min</p>
+            </div>
           </div>
-          <div class="fare-price"><small>Sedan, do 3 osób</small><strong><span>od</span> €27</strong></div>
-          <div class="fare-price"><small>VIP Van, do 6 osób</small><strong><span>od</span> €35</strong></div>
-          <button type="button" class="fare-book" data-route="lara">Rezerwuj</button>
-          <nav class="fare-stops" aria-label="Antalya miasto i Lara"><a href="/pl/transfer-lotnisko-antalya-lara/">Lara / Kundu €27</a><a href="/pl/transfer-lotnisko-antalya-kundu/">Kundu €27</a><a href="/pl/transfer-lotnisko-antalya-kaleici/">Kaleici / Old Town €33</a><span>Konyaalti €37</span></nav>
-        </article>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Belek i Kadriye</h3>
-            <p>30–33 km · 32–35 min</p>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Sedan, do 3 osób</small><strong><span>od</span> €27</strong></div>
+              <div class="fare-price"><small>VIP Van, do 6 osób</small><strong><span>od</span> €35</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Antalya miasto i Lara"><a href="/pl/transfer-lotnisko-antalya-lara/">Lara / Kundu €27</a><a href="/pl/transfer-lotnisko-antalya-kundu/">Kundu €27</a><a href="/pl/transfer-lotnisko-antalya-kaleici/">Kaleici / Old Town €33</a><span>Konyaalti €37</span></nav>
+            <button type="button" class="fare-book" data-route="lara">Rezerwuj</button>
           </div>
-          <div class="fare-price"><small>Sedan, do 3 osób</small><strong>€37</strong></div>
-          <div class="fare-price"><small>VIP Van, do 6 osób</small><strong>€47</strong></div>
-          <button type="button" class="fare-book" data-route="belek">Rezerwuj</button>
-          <nav class="fare-stops" aria-label="Belek i Kadriye"><a href="/pl/transfer-lotnisko-antalya-belek/">Belek / Kadriye</a><a href="/pl/transfer-lotnisko-antalya-kadriye/">Kadriye</a></nav>
         </article>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Side i Manavgat</h3>
-            <p>55–70 km · 50–65 min</p>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/belek-kadriye.jpg" alt="Belek i Kadriye" loading="lazy" width="720" height="420">
+            <span class="fare-badge">€37</span>
+            <div class="fare-overlay">
+              <h3>Belek i Kadriye</h3>
+              <p>30–33 km · 32–35 min</p>
+            </div>
           </div>
-          <div class="fare-price"><small>Sedan, do 3 osób</small><strong><span>od</span> €52</strong></div>
-          <div class="fare-price"><small>VIP Van, do 6 osób</small><strong><span>od</span> €62</strong></div>
-          <button type="button" class="fare-book" data-route="side">Rezerwuj</button>
-          <nav class="fare-stops" aria-label="Side i Manavgat"><a href="/pl/transfer-lotnisko-antalya-side/">Side / Manavgat €58</a><a href="/pl/transfer-lotnisko-antalya-manavgat/">Manavgat €58</a><a href="/pl/transfer-lotnisko-antalya-kumkoy/">Kumköy €52</a><a href="/pl/transfer-lotnisko-antalya-colakli/">Çolaklı €52</a><a href="/pl/transfer-lotnisko-antalya-evrenseki/">Evrenseki €52</a></nav>
-        </article>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Wybrzeże Kemer</h3>
-            <p>43–75 km · 50–85 min</p>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Sedan, do 3 osób</small><strong>€37</strong></div>
+              <div class="fare-price"><small>VIP Van, do 6 osób</small><strong>€47</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Belek i Kadriye"><a href="/pl/transfer-lotnisko-antalya-belek/">Belek / Kadriye</a><a href="/pl/transfer-lotnisko-antalya-kadriye/">Kadriye</a></nav>
+            <button type="button" class="fare-book" data-route="belek">Rezerwuj</button>
           </div>
-          <div class="fare-price"><small>Sedan, do 3 osób</small><strong><span>od</span> €45</strong></div>
-          <div class="fare-price"><small>VIP Van, do 6 osób</small><strong><span>od</span> €55</strong></div>
-          <button type="button" class="fare-book" data-route="beldibi">Rezerwuj</button>
-          <nav class="fare-stops" aria-label="Wybrzeże Kemer"><a href="/pl/transfer-lotnisko-antalya-beldibi/">Beldibi €45</a><a href="/pl/transfer-lotnisko-antalya-goynuk/">Göynük €45</a><a href="/pl/transfer-lotnisko-antalya-kemer/">Kemer €52</a><a href="/pl/transfer-lotnisko-antalya-kiris/">Kiriş €52</a><a href="/pl/transfer-lotnisko-antalya-camyuva/">Çamyuva €52</a><a href="/pl/transfer-lotnisko-antalya-tekirova/">Tekirova €57</a></nav>
         </article>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Wybrzeże Alanyi</h3>
-            <p>95–135 km · 90–130 min</p>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/side-manavgat.jpg" alt="Side i Manavgat" loading="lazy" width="720" height="420">
+            <span class="fare-badge">od €52</span>
+            <div class="fare-overlay">
+              <h3>Side i Manavgat</h3>
+              <p>55–70 km · 50–65 min</p>
+            </div>
           </div>
-          <div class="fare-price"><small>Sedan, do 3 osób</small><strong><span>od</span> €79</strong></div>
-          <div class="fare-price"><small>VIP Van, do 6 osób</small><strong><span>od</span> €89</strong></div>
-          <button type="button" class="fare-book" data-route="okurcalar">Rezerwuj</button>
-          <nav class="fare-stops" aria-label="Wybrzeże Alanyi"><a href="/pl/transfer-lotnisko-antalya-okurcalar/">Okurcalar €79</a><a href="/pl/transfer-lotnisko-antalya-avsallar/">Avsallar €79</a><a href="/pl/transfer-lotnisko-antalya-turkler/">Türkler €79</a><a href="/pl/transfer-lotnisko-antalya-konakli/">Konaklı €89</a><a href="/pl/transfer-lotnisko-antalya-alanya/">Alanya €89</a><a href="/pl/transfer-lotnisko-antalya-mahmutlar/">Mahmutlar €99</a></nav>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Sedan, do 3 osób</small><strong><span>od</span> €52</strong></div>
+              <div class="fare-price"><small>VIP Van, do 6 osób</small><strong><span>od</span> €62</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Side i Manavgat"><a href="/pl/transfer-lotnisko-antalya-side/">Side / Manavgat €58</a><a href="/pl/transfer-lotnisko-antalya-manavgat/">Manavgat €58</a><a href="/pl/transfer-lotnisko-antalya-kumkoy/">Kumköy €52</a><a href="/pl/transfer-lotnisko-antalya-colakli/">Çolaklı €52</a><a href="/pl/transfer-lotnisko-antalya-evrenseki/">Evrenseki €52</a></nav>
+            <button type="button" class="fare-book" data-route="side">Rezerwuj</button>
+          </div>
         </article>
-        <p class="fare-note">Ceny za cały pojazd w jedną stronę z lotniska Antalya (AYT).</p>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/kemer.jpg" alt="Wybrzeże Kemer" loading="lazy" width="720" height="420">
+            <span class="fare-badge">od €45</span>
+            <div class="fare-overlay">
+              <h3>Wybrzeże Kemer</h3>
+              <p>43–75 km · 50–85 min</p>
+            </div>
+          </div>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Sedan, do 3 osób</small><strong><span>od</span> €45</strong></div>
+              <div class="fare-price"><small>VIP Van, do 6 osób</small><strong><span>od</span> €55</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Wybrzeże Kemer"><a href="/pl/transfer-lotnisko-antalya-beldibi/">Beldibi €45</a><a href="/pl/transfer-lotnisko-antalya-goynuk/">Göynük €45</a><a href="/pl/transfer-lotnisko-antalya-kemer/">Kemer €52</a><a href="/pl/transfer-lotnisko-antalya-kiris/">Kiriş €52</a><a href="/pl/transfer-lotnisko-antalya-camyuva/">Çamyuva €52</a><a href="/pl/transfer-lotnisko-antalya-tekirova/">Tekirova €57</a></nav>
+            <button type="button" class="fare-book" data-route="beldibi">Rezerwuj</button>
+          </div>
+        </article>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/alanya.jpg" alt="Wybrzeże Alanyi" loading="lazy" width="720" height="420">
+            <span class="fare-badge">od €79</span>
+            <div class="fare-overlay">
+              <h3>Wybrzeże Alanyi</h3>
+              <p>95–135 km · 90–130 min</p>
+            </div>
+          </div>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Sedan, do 3 osób</small><strong><span>od</span> €79</strong></div>
+              <div class="fare-price"><small>VIP Van, do 6 osób</small><strong><span>od</span> €89</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Wybrzeże Alanyi"><a href="/pl/transfer-lotnisko-antalya-okurcalar/">Okurcalar €79</a><a href="/pl/transfer-lotnisko-antalya-avsallar/">Avsallar €79</a><a href="/pl/transfer-lotnisko-antalya-turkler/">Türkler €79</a><a href="/pl/transfer-lotnisko-antalya-konakli/">Konaklı €89</a><a href="/pl/transfer-lotnisko-antalya-alanya/">Alanya €89</a><a href="/pl/transfer-lotnisko-antalya-mahmutlar/">Mahmutlar €99</a></nav>
+            <button type="button" class="fare-book" data-route="okurcalar">Rezerwuj</button>
+          </div>
+        </article>
       </div>
+      <p class="fare-note">Ceny za cały pojazd w jedną stronę z lotniska Antalya (AYT).</p>
       </div>
     </section>
 
@@ -482,6 +522,6 @@
     <a class="mobile-bar-wa" href="https://wa.me/16838502742" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>WhatsApp</span></a>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/app.js?v=20261212-cash-v1"></script>
+  <script src="/assets/app.js?v=20261212-cards-v1"></script>
 </body>
 </html>

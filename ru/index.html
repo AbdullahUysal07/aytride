@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="nl-NL" href="https://aytride.com/nl/">
   <link rel="alternate" hreflang="x-default" href="https://aytride.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/site.css?v=20261212-cash-v1">
-  <script src="/assets/catalog.js?v=20261212-cash-v1"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261212-cards-v1">
+  <script src="/assets/catalog.js?v=20261212-cards-v1"></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -331,59 +331,99 @@
           </div>
           <p class="section-copy">Сравните цены Sedan и VIP Van для популярных маршрутов.</p>
         </div>
-        <div class="fare-board" id="routeGrid" data-static-board>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Анталья и Лара</h3>
-            <p>14–25 km · 20–35 min</p>
+        <div class="fare-grid" id="routeGrid" data-static-board>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/lara-kundu.jpg" alt="Анталья и Лара" loading="lazy" width="720" height="420">
+            <span class="fare-badge">от €27</span>
+            <div class="fare-overlay">
+              <h3>Анталья и Лара</h3>
+              <p>14–25 km · 20–35 min</p>
+            </div>
           </div>
-          <div class="fare-price"><small>Седан, до 3</small><strong><span>от</span> €27</strong></div>
-          <div class="fare-price"><small>VIP Van, до 6</small><strong><span>от</span> €35</strong></div>
-          <button type="button" class="fare-book" data-route="lara">Заказать</button>
-          <nav class="fare-stops" aria-label="Анталья и Лара"><a href="/ru/transfer-aeroport-antaliya-lara/">Лара / Кунду €27</a><a href="/ru/transfer-aeroport-antaliya-kundu/">Кунду €27</a><a href="/ru/transfer-aeroport-antaliya-kaleici/">Калеичи (Старый город) €33</a><span>Коньяалты €37</span></nav>
-        </article>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Белек и Кадрие</h3>
-            <p>30–33 km · 32–35 min</p>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Седан, до 3</small><strong><span>от</span> €27</strong></div>
+              <div class="fare-price"><small>VIP Van, до 6</small><strong><span>от</span> €35</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Анталья и Лара"><a href="/ru/transfer-aeroport-antaliya-lara/">Лара / Кунду €27</a><a href="/ru/transfer-aeroport-antaliya-kundu/">Кунду €27</a><a href="/ru/transfer-aeroport-antaliya-kaleici/">Калеичи (Старый город) €33</a><span>Коньяалты €37</span></nav>
+            <button type="button" class="fare-book" data-route="lara">Заказать</button>
           </div>
-          <div class="fare-price"><small>Седан, до 3</small><strong>€37</strong></div>
-          <div class="fare-price"><small>VIP Van, до 6</small><strong>€47</strong></div>
-          <button type="button" class="fare-book" data-route="belek">Заказать</button>
-          <nav class="fare-stops" aria-label="Белек и Кадрие"><a href="/ru/transfer-aeroport-antaliya-belek/">Белек / Кадрие</a><a href="/ru/transfer-aeroport-antaliya-kadriye/">Кадрие</a></nav>
         </article>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Сиде и Манавгат</h3>
-            <p>55–70 km · 50–65 min</p>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/belek-kadriye.jpg" alt="Белек и Кадрие" loading="lazy" width="720" height="420">
+            <span class="fare-badge">€37</span>
+            <div class="fare-overlay">
+              <h3>Белек и Кадрие</h3>
+              <p>30–33 km · 32–35 min</p>
+            </div>
           </div>
-          <div class="fare-price"><small>Седан, до 3</small><strong><span>от</span> €52</strong></div>
-          <div class="fare-price"><small>VIP Van, до 6</small><strong><span>от</span> €62</strong></div>
-          <button type="button" class="fare-book" data-route="side">Заказать</button>
-          <nav class="fare-stops" aria-label="Сиде и Манавгат"><a href="/ru/transfer-aeroport-antaliya-side/">Сиде / Манавгат €58</a><a href="/ru/transfer-aeroport-antaliya-manavgat/">Манавгат €58</a><a href="/ru/transfer-aeroport-antaliya-kumkoy/">Кумкёй €52</a><a href="/ru/transfer-aeroport-antaliya-colakli/">Чолаклы €52</a><a href="/ru/transfer-aeroport-antaliya-evrenseki/">Эвренсеки €52</a></nav>
-        </article>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Побережье Кемера</h3>
-            <p>43–75 km · 50–85 min</p>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Седан, до 3</small><strong>€37</strong></div>
+              <div class="fare-price"><small>VIP Van, до 6</small><strong>€47</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Белек и Кадрие"><a href="/ru/transfer-aeroport-antaliya-belek/">Белек / Кадрие</a><a href="/ru/transfer-aeroport-antaliya-kadriye/">Кадрие</a></nav>
+            <button type="button" class="fare-book" data-route="belek">Заказать</button>
           </div>
-          <div class="fare-price"><small>Седан, до 3</small><strong><span>от</span> €45</strong></div>
-          <div class="fare-price"><small>VIP Van, до 6</small><strong><span>от</span> €55</strong></div>
-          <button type="button" class="fare-book" data-route="beldibi">Заказать</button>
-          <nav class="fare-stops" aria-label="Побережье Кемера"><a href="/ru/transfer-aeroport-antaliya-beldibi/">Бельдиби €45</a><a href="/ru/transfer-aeroport-antaliya-goynuk/">Гёйнюк €45</a><a href="/ru/transfer-aeroport-antaliya-kemer/">Кемер €52</a><a href="/ru/transfer-aeroport-antaliya-kiris/">Кириш €52</a><a href="/ru/transfer-aeroport-antaliya-camyuva/">Чамьюва €52</a><a href="/ru/transfer-aeroport-antaliya-tekirova/">Текирова €57</a></nav>
         </article>
-        <article class="fare-row">
-          <div class="fare-place">
-            <h3>Побережье Аланьи</h3>
-            <p>95–135 km · 90–130 min</p>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/side-manavgat.jpg" alt="Сиде и Манавгат" loading="lazy" width="720" height="420">
+            <span class="fare-badge">от €52</span>
+            <div class="fare-overlay">
+              <h3>Сиде и Манавгат</h3>
+              <p>55–70 km · 50–65 min</p>
+            </div>
           </div>
-          <div class="fare-price"><small>Седан, до 3</small><strong><span>от</span> €79</strong></div>
-          <div class="fare-price"><small>VIP Van, до 6</small><strong><span>от</span> €89</strong></div>
-          <button type="button" class="fare-book" data-route="okurcalar">Заказать</button>
-          <nav class="fare-stops" aria-label="Побережье Аланьи"><a href="/ru/transfer-aeroport-antaliya-okurcalar/">Окурджалар €79</a><a href="/ru/transfer-aeroport-antaliya-avsallar/">Авсаллар €79</a><a href="/ru/transfer-aeroport-antaliya-turkler/">Тюрклер €79</a><a href="/ru/transfer-aeroport-antaliya-konakli/">Конаклы €89</a><a href="/ru/transfer-aeroport-antaliya-alanya/">Аланья €89</a><a href="/ru/transfer-aeroport-antaliya-mahmutlar/">Махмутлар €99</a></nav>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Седан, до 3</small><strong><span>от</span> €52</strong></div>
+              <div class="fare-price"><small>VIP Van, до 6</small><strong><span>от</span> €62</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Сиде и Манавгат"><a href="/ru/transfer-aeroport-antaliya-side/">Сиде / Манавгат €58</a><a href="/ru/transfer-aeroport-antaliya-manavgat/">Манавгат €58</a><a href="/ru/transfer-aeroport-antaliya-kumkoy/">Кумкёй €52</a><a href="/ru/transfer-aeroport-antaliya-colakli/">Чолаклы €52</a><a href="/ru/transfer-aeroport-antaliya-evrenseki/">Эвренсеки €52</a></nav>
+            <button type="button" class="fare-book" data-route="side">Заказать</button>
+          </div>
         </article>
-        <p class="fare-note">Цена за весь автомобиль в одну сторону из аэропорта Антальи (AYT).</p>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/kemer.jpg" alt="Побережье Кемера" loading="lazy" width="720" height="420">
+            <span class="fare-badge">от €45</span>
+            <div class="fare-overlay">
+              <h3>Побережье Кемера</h3>
+              <p>43–75 km · 50–85 min</p>
+            </div>
+          </div>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Седан, до 3</small><strong><span>от</span> €45</strong></div>
+              <div class="fare-price"><small>VIP Van, до 6</small><strong><span>от</span> €55</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Побережье Кемера"><a href="/ru/transfer-aeroport-antaliya-beldibi/">Бельдиби €45</a><a href="/ru/transfer-aeroport-antaliya-goynuk/">Гёйнюк €45</a><a href="/ru/transfer-aeroport-antaliya-kemer/">Кемер €52</a><a href="/ru/transfer-aeroport-antaliya-kiris/">Кириш €52</a><a href="/ru/transfer-aeroport-antaliya-camyuva/">Чамьюва €52</a><a href="/ru/transfer-aeroport-antaliya-tekirova/">Текирова €57</a></nav>
+            <button type="button" class="fare-book" data-route="beldibi">Заказать</button>
+          </div>
+        </article>
+        <article class="fare-card">
+          <div class="fare-media">
+            <img src="/assets/routes/alanya.jpg" alt="Побережье Аланьи" loading="lazy" width="720" height="420">
+            <span class="fare-badge">от €79</span>
+            <div class="fare-overlay">
+              <h3>Побережье Аланьи</h3>
+              <p>95–135 km · 90–130 min</p>
+            </div>
+          </div>
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>Седан, до 3</small><strong><span>от</span> €79</strong></div>
+              <div class="fare-price"><small>VIP Van, до 6</small><strong><span>от</span> €89</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="Побережье Аланьи"><a href="/ru/transfer-aeroport-antaliya-okurcalar/">Окурджалар €79</a><a href="/ru/transfer-aeroport-antaliya-avsallar/">Авсаллар €79</a><a href="/ru/transfer-aeroport-antaliya-turkler/">Тюрклер €79</a><a href="/ru/transfer-aeroport-antaliya-konakli/">Конаклы €89</a><a href="/ru/transfer-aeroport-antaliya-alanya/">Аланья €89</a><a href="/ru/transfer-aeroport-antaliya-mahmutlar/">Махмутлар €99</a></nav>
+            <button type="button" class="fare-book" data-route="okurcalar">Заказать</button>
+          </div>
+        </article>
       </div>
+      <p class="fare-note">Цена за весь автомобиль в одну сторону из аэропорта Антальи (AYT).</p>
       </div>
     </section>
 
@@ -483,6 +523,6 @@
     <a class="mobile-bar-wa" href="https://wa.me/16838502742" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>WhatsApp</span></a>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/app.js?v=20261212-cash-v1"></script>
+  <script src="/assets/app.js?v=20261212-cards-v1"></script>
 </body>
 </html>

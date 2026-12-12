@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-cash-v1";
+const buildStamp = "20261212-cards-v1";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -1173,11 +1173,11 @@ function homeSchema(language) {
 
 // ---- Homepage: fare board, hotel finder, mobile bar -----------------------
 const fareRegions = [
-  { name: { en: "Antalya city & Lara", de: "Antalya Stadt & Lara", pl: "Antalya miasto i Lara", ru: "Анталья и Лара", nl: "Antalya stad & Lara" }, ids: ["lara", "kundu", "oldtown", "konyaalti"] },
-  { name: { en: "Belek & Kadriye", de: "Belek & Kadriye", pl: "Belek i Kadriye", ru: "Белек и Кадрие", nl: "Belek & Kadriye" }, ids: ["belek", "kadriye"] },
-  { name: { en: "Side & Manavgat", de: "Side & Manavgat", pl: "Side i Manavgat", ru: "Сиде и Манавгат", nl: "Side & Manavgat" }, ids: ["side", "manavgat", "kumkoy", "colakli", "evrenseki"] },
-  { name: { en: "Kemer coast", de: "Kemer-Küste", pl: "Wybrzeże Kemer", ru: "Побережье Кемера", nl: "Kust van Kemer" }, ids: ["beldibi", "goynuk", "kemer", "kiris", "camyuva", "tekirova"] },
-  { name: { en: "Alanya coast", de: "Alanya-Küste", pl: "Wybrzeże Alanyi", ru: "Побережье Аланьи", nl: "Kust van Alanya" }, ids: ["okurcalar", "avsallar", "turkler", "konakli", "alanya", "mahmutlar"] }
+  { name: { en: "Antalya city & Lara", de: "Antalya Stadt & Lara", pl: "Antalya miasto i Lara", ru: "Анталья и Лара", nl: "Antalya stad & Lara" }, image: "/assets/routes/lara-kundu.jpg", ids: ["lara", "kundu", "oldtown", "konyaalti"] },
+  { name: { en: "Belek & Kadriye", de: "Belek & Kadriye", pl: "Belek i Kadriye", ru: "Белек и Кадрие", nl: "Belek & Kadriye" }, image: "/assets/routes/belek-kadriye.jpg", ids: ["belek", "kadriye"] },
+  { name: { en: "Side & Manavgat", de: "Side & Manavgat", pl: "Side i Manavgat", ru: "Сиде и Манавгат", nl: "Side & Manavgat" }, image: "/assets/routes/side-manavgat.jpg", ids: ["side", "manavgat", "kumkoy", "colakli", "evrenseki"] },
+  { name: { en: "Kemer coast", de: "Kemer-Küste", pl: "Wybrzeże Kemer", ru: "Побережье Кемера", nl: "Kust van Kemer" }, image: "/assets/routes/kemer.jpg", ids: ["beldibi", "goynuk", "kemer", "kiris", "camyuva", "tekirova"] },
+  { name: { en: "Alanya coast", de: "Alanya-Küste", pl: "Wybrzeże Alanyi", ru: "Побережье Аланьи", nl: "Kust van Alanya" }, image: "/assets/routes/alanya.jpg", ids: ["okurcalar", "avsallar", "turkler", "konakli", "alanya", "mahmutlar"] }
 ];
 
 const homeUi = {
@@ -1226,25 +1226,33 @@ function fareBoard(language) {
     const uniform = new Set(routes.map((r) => r.prices["standard-sedan"])).size === 1;
     const lead = routes[0];
     const regionName = region.name[language] || region.name.en;
-    return `<article class="fare-row">
-          <div class="fare-place">
-            <h3>${escapeHtml(regionName)}</h3>
-            <p>${range(km, "km")} · ${range(mins, "min")}</p>
+    return `<article class="fare-card">
+          <div class="fare-media">
+            <img src="${region.image}" alt="${escapeHtml(regionName)}" loading="lazy" width="720" height="420">
+            <span class="fare-badge">${uniform ? "" : `${escapeHtml(ui.from)} `}€${minS}</span>
+            <div class="fare-overlay">
+              <h3>${escapeHtml(regionName)}</h3>
+              <p>${range(km, "km")} · ${range(mins, "min")}</p>
+            </div>
           </div>
-          <div class="fare-price"><small>${escapeHtml(ui.sedan)}</small><strong>${uniform ? "" : `<span>${escapeHtml(ui.from)}</span> `}€${minS}</strong></div>
-          <div class="fare-price"><small>${escapeHtml(ui.vip)}</small><strong>${uniform ? "" : `<span>${escapeHtml(ui.from)}</span> `}€${minV}</strong></div>
-          <button type="button" class="fare-book" data-route="${lead.id}">${escapeHtml(ui.book)}</button>
-          <nav class="fare-stops" aria-label="${escapeHtml(regionName)}">${routes.map((r) => {
+          <div class="fare-body">
+            <div class="fare-prices">
+              <div class="fare-price"><small>${escapeHtml(ui.sedan)}</small><strong>${uniform ? "" : `<span>${escapeHtml(ui.from)}</span> `}€${minS}</strong></div>
+              <div class="fare-price"><small>${escapeHtml(ui.vip)}</small><strong>${uniform ? "" : `<span>${escapeHtml(ui.from)}</span> `}€${minV}</strong></div>
+            </div>
+            <nav class="fare-stops" aria-label="${escapeHtml(regionName)}">${routes.map((r) => {
             const href = routePath(r, language) || routePath(r, "en");
             const label = `${placeName(r.destination, language)}${uniform ? "" : ` €${r.prices["standard-sedan"]}`}`;
             return href ? `<a href="${href}">${escapeHtml(label)}</a>` : `<span>${escapeHtml(label)}</span>`;
           }).join("")}</nav>
+            <button type="button" class="fare-book" data-route="${lead.id}">${escapeHtml(ui.book)}</button>
+          </div>
         </article>`;
   }).join("\n        ");
-  return `<div class="fare-board" id="routeGrid" data-static-board>
+  return `<div class="fare-grid" id="routeGrid" data-static-board>
         ${rows}
-        <p class="fare-note">${escapeHtml(ui.boardNote)}</p>
-      </div>`;
+      </div>
+      <p class="fare-note">${escapeHtml(ui.boardNote)}</p>`;
 }
 
 function mobileBar(language) {
