@@ -167,8 +167,11 @@ test("Kumkoy and Evrenseki routes are available and localized in every site lang
 
   for (const page of homePages) {
     const html = read(page);
-    assert.match(html, /data-route="kumkoy"/);
-    assert.match(html, /data-route="evrenseki"/);
+    const language = page.includes("/") ? page.split("/")[0] : "en";
+    for (const routeId of ["kumkoy", "evrenseki"]) {
+      const route = catalog.routes.find((item) => item.id === routeId);
+      assert.ok(html.includes(`href="/${routePath(route, language).replace(/index\.html$/, "")}"`), `${page} does not link ${routeId}`);
+    }
   }
 });
 

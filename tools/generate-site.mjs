@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261208-hotel-pages-v2";
+const buildStamp = "20261212-design-v1";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -613,6 +613,7 @@ ${header(language)}
     </section>
   </main>
 ${footer(language)}
+  ${mobileBar(language)}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/assets/app.js?v=${buildStamp}"></script>
 </body>
@@ -1154,6 +1155,91 @@ function homeSchema(language) {
   }, null, 2);
 }
 
+
+// ---- Homepage: fare board, hotel finder, mobile bar -----------------------
+const fareRegions = [
+  { name: "Antalya city & Lara", ids: ["lara", "kundu", "oldtown", "konyaalti"] },
+  { name: "Belek & Kadriye", ids: ["belek", "kadriye"] },
+  { name: "Side & Manavgat", ids: ["side", "manavgat", "kumkoy", "colakli", "evrenseki"] },
+  { name: "Kemer coast", ids: ["beldibi", "goynuk", "kemer", "kiris", "camyuva", "tekirova"] },
+  { name: "Alanya coast", ids: ["okurcalar", "avsallar", "turkler", "konakli", "alanya", "mahmutlar"] }
+];
+
+const homeUi = {
+  en: { from: "from", book: "Book", finderLabel: "Already booked a hotel?", finderPlaceholder: "Type your hotel, e.g. Rixos", finderEmpty: "Not in the list? Choose your area in the form.", finderAll: "All hotels", barPrice: "See price", sedan: "Sedan, up to 3", vip: "VIP Van, up to 6", boardNote: "Prices are for the whole vehicle, one way, from Antalya Airport (AYT).", promise: ["WhatsApp first", "Flight-aware pickup", "Pay on arrival", "Fixed route price"] },
+  de: { from: "ab", book: "Buchen", finderLabel: "Hotel schon gebucht?", finderPlaceholder: "Hotelname eingeben, z. B. Rixos", finderEmpty: "Nicht dabei? Wählen Sie Ihre Region im Formular.", finderAll: "Alle Hotels", barPrice: "Preis sehen", sedan: "Sedan, bis 3", vip: "VIP Van, bis 6", boardNote: "Preise gelten pro Fahrzeug und Strecke ab Flughafen Antalya (AYT).", promise: null },
+  pl: { from: "od", book: "Rezerwuj", finderLabel: "Masz już hotel?", finderPlaceholder: "Wpisz nazwę hotelu, np. Rixos", finderEmpty: "Nie ma na liście? Wybierz okolicę w formularzu.", finderAll: "Wszystkie hotele", barPrice: "Zobacz cenę", sedan: "Sedan, do 3 osób", vip: "VIP Van, do 6 osób", boardNote: "Ceny za cały pojazd w jedną stronę z lotniska Antalya (AYT).", promise: null },
+  ru: { from: "от", book: "Заказать", finderLabel: "Уже выбрали отель?", finderPlaceholder: "Введите название отеля, напр. Rixos", finderEmpty: "Нет в списке? Выберите район в форме.", finderAll: "Все отели", barPrice: "Узнать цену", sedan: "Седан, до 3", vip: "VIP Van, до 6", boardNote: "Цена за весь автомобиль в одну сторону из аэропорта Антальи (AYT).", promise: null },
+  nl: { from: "vanaf", book: "Boeken", finderLabel: "Hotel al geboekt?", finderPlaceholder: "Typ uw hotel, bijv. Rixos", finderEmpty: "Niet in de lijst? Kies uw regio in het formulier.", finderAll: "Alle hotels", barPrice: "Prijs bekijken", sedan: "Sedan, tot 3", vip: "VIP Van, tot 6", boardNote: "Prijzen gelden per voertuig, enkele reis, vanaf Antalya Airport (AYT).", promise: null }
+};
+
+const icons = {
+  chat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  plane: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 7.8c.9-.3 1.4.8.6 1.3L8.4 17l-3.1-1.5L2.5 13.5zM9 9.2 6.4 4.8l2-.6 5.1 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 20h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  cash: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
+  tag: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+};
+
+function hotelFinder(language) {
+  const ui = homeUi[language] || homeUi.en;
+  const copy = hotelCopy[language] || hotelCopy.en;
+  const list = hotels.map((hotel) => ({ n: hotel.name, a: hotel.area, u: (hotelCopy[language] ? hotelPath(hotel, language) : hotelPath(hotel, "en")), p: hotelRoute(hotel).prices["standard-sedan"] }));
+  return `<div class="hotel-finder" data-hotel-finder>
+            <label for="hotelFinderInput">${escapeHtml(ui.finderLabel)}</label>
+            <div class="hotel-finder-field">
+              ${icons.search}
+              <input id="hotelFinderInput" type="search" autocomplete="off" placeholder="${escapeHtml(ui.finderPlaceholder)}" role="combobox" aria-expanded="false" aria-controls="hotelFinderList" aria-autocomplete="list">
+            </div>
+            <ul id="hotelFinderList" role="listbox" hidden></ul>
+            <p class="hotel-finder-foot"><a href="${copy.hubPath}">${escapeHtml(ui.finderAll)} (${hotels.length})</a></p>
+            <script type="application/json" id="hotelFinderData">${JSON.stringify({ empty: ui.finderEmpty, from: ui.from, items: list }).replace(/</g, "\\u003c")}</script>
+          </div>`;
+}
+
+function fareBoard(language) {
+  const ui = homeUi[language] || homeUi.en;
+  const byId = new Map(catalog.routes.filter((r) => r.available && !r.quoteOnly).map((r) => [r.id, r]));
+  const rows = fareRegions.map((region) => {
+    const routes = region.ids.map((id) => byId.get(id)).filter(Boolean);
+    if (!routes.length) return "";
+    const minS = Math.min(...routes.map((r) => r.prices["standard-sedan"]));
+    const minV = Math.min(...routes.map((r) => r.prices["vip-van"]));
+    const km = routes.map((r) => r.distanceKm);
+    const mins = routes.map((r) => r.durationMin);
+    const range = (a, unit) => Math.min(...a) === Math.max(...a) ? `${Math.min(...a)} ${unit}` : `${Math.min(...a)}–${Math.max(...a)} ${unit}`;
+    const uniform = new Set(routes.map((r) => r.prices["standard-sedan"])).size === 1;
+    const lead = routes[0];
+    return `<article class="fare-row">
+          <div class="fare-place">
+            <h3>${escapeHtml(region.name)}</h3>
+            <p>${range(km, "km")} · ${range(mins, "min")}</p>
+          </div>
+          <div class="fare-price"><small>${escapeHtml(ui.sedan)}</small><strong>${uniform ? "" : `<span>${escapeHtml(ui.from)}</span> `}€${minS}</strong></div>
+          <div class="fare-price"><small>${escapeHtml(ui.vip)}</small><strong>${uniform ? "" : `<span>${escapeHtml(ui.from)}</span> `}€${minV}</strong></div>
+          <button type="button" class="fare-book" data-route="${lead.id}">${escapeHtml(ui.book)}</button>
+          <nav class="fare-stops" aria-label="${escapeHtml(region.name)}">${routes.map((r) => {
+            const href = routePath(r, language) || routePath(r, "en");
+            const label = `${r.destination}${uniform ? "" : ` €${r.prices["standard-sedan"]}`}`;
+            return href ? `<a href="${href}">${escapeHtml(label)}</a>` : `<span>${escapeHtml(label)}</span>`;
+          }).join("")}</nav>
+        </article>`;
+  }).join("\n        ");
+  return `<div class="fare-board" id="routeGrid" data-static-board>
+        ${rows}
+        <p class="fare-note">${escapeHtml(ui.boardNote)}</p>
+      </div>`;
+}
+
+function mobileBar(language) {
+  const ui = homeUi[language] || homeUi.en;
+  return `<div class="mobile-bar" data-mobile-bar>
+    <a class="mobile-bar-price" href="#booking">${escapeHtml(ui.barPrice)}</a>
+    <a class="mobile-bar-wa" href="https://wa.me/${catalog.business.whatsapp}" target="_blank" rel="noopener">${icons.chat}<span>WhatsApp</span></a>
+  </div>`;
+}
+// ---------------------------------------------------------------------------
+
 function homePage(language) {
   const l = languages[language];
   const canonical = `${catalog.baseUrl}${l.homePath}`;
@@ -1193,11 +1279,7 @@ ${header(language)}
           <div class="trust-strip" aria-label="Service highlights">
             ${l.trust.map((item) => `<span>${item}</span>`).join("")}
           </div>
-          <div class="hero-proof" aria-label="Why guests choose AYT Ride">
-            <article><span>€</span><strong>${l.trust[0]}</strong><small>${l.perVehicle}</small></article>
-            <article><span>24/7</span><strong>${l.trust[3]}</strong><small>Fast confirmation before pickup</small></article>
-            <article><span>PAY</span><strong>${l.paymentTitle}</strong><small>No online checkout</small></article>
-          </div>
+          ${hotelFinder(language)}
         </div>
         ${bookingForm(language)}
       </div>
@@ -1212,12 +1294,7 @@ ${header(language)}
           </div>
           <p class="section-copy">${l.routesCopy}</p>
         </div>
-        <div class="route-toolbar">
-          <span>Antalya Airport (AYT)</span>
-          <span>Standard Sedan + VIP Van</span>
-          <span>${l.perVehicle}</span>
-        </div>
-        <div class="route-grid" id="routeGrid">${staticRouteCards(language)}</div>
+        ${fareBoard(language)}
       </div>
     </section>
 
@@ -1233,10 +1310,10 @@ ${header(language)}
           <p>Route, vehicle, arrival details and payment are collected in one simple request.</p>
         </div>
         <div class="promise-grid">
-          <article><span class="icon-dot">WA</span><div class="promise-copy"><small>CONFIRMATION</small><h3>WhatsApp first</h3><p>Your request reaches the transfer team with all journey details.</p></div></article>
-          <article><span class="icon-dot">FLT</span><div class="promise-copy"><small>PICKUP READY</small><h3>Flight-aware pickup</h3><p>Flight number and arrival time are included before confirmation.</p></div></article>
-          <article><span class="icon-dot">PAY</span><div class="promise-copy"><small>NO ONLINE CARD</small><h3>Pay on arrival</h3><p>No online checkout is required before your journey.</p></div></article>
-          <article><span class="icon-dot">€</span><div class="promise-copy"><small>PRICE FIRST</small><h3>Fixed route price</h3><p>Covered routes show the total vehicle price before booking.</p></div></article>
+          <article><span class="icon-dot">${icons.chat}</span><div class="promise-copy"><small>CONFIRMATION</small><h3>WhatsApp first</h3><p>Your request reaches the transfer team with all journey details.</p></div></article>
+          <article><span class="icon-dot">${icons.plane}</span><div class="promise-copy"><small>PICKUP READY</small><h3>Flight-aware pickup</h3><p>Flight number and arrival time are included before confirmation.</p></div></article>
+          <article><span class="icon-dot">${icons.cash}</span><div class="promise-copy"><small>NO ONLINE CARD</small><h3>Pay on arrival</h3><p>No online checkout is required before your journey.</p></div></article>
+          <article><span class="icon-dot">${icons.tag}</span><div class="promise-copy"><small>PRICE FIRST</small><h3>Fixed route price</h3><p>Covered routes show the total vehicle price before booking.</p></div></article>
         </div>
       </div>
     </section>
@@ -1254,6 +1331,7 @@ ${header(language)}
     </section>
   </main>
 ${footer(language)}
+  ${mobileBar(language)}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/assets/app.js?v=${buildStamp}"></script>
 </body>
@@ -1494,6 +1572,7 @@ ${header(language)}
     </section>
   </main>
 ${footer(language)}
+${mobileBar(language)}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/assets/app.js?v=${buildStamp}"></script>
 </body>

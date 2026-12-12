@@ -702,7 +702,7 @@
 
   function renderRoutes() {
     const e = els();
-    if (!e.routeGrid) return;
+    if (!e.routeGrid || e.routeGrid.hasAttribute("data-static-board")) return;
     e.routeGrid.innerHTML = catalog.routes.filter((route) => route.available && !route.quoteOnly).slice(0, 6).map((route) => {
       const sedan = route.prices["standard-sedan"];
       const vip = route.prices["vip-van"];
@@ -1957,3 +1957,56 @@
 
   window.AYTRide = { catalog, calculate, getRouteById, getRouteByPlaces };
 }());
+
+/* Hotel finder: type a hotel name, jump to its transfer price page. */
+(function hotelFinder() {
+  const root = document.querySelector("[data-hotel-finder]");
+  if (!root) return;
+  let data;
+  try { data = JSON.parse(document.getElementById("hotelFinderData").textContent); } catch (error) { return; }
+  const input = root.querySelector("input");
+  const list = root.querySelector("ul");
+  const fold = (value) => value.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+  let active = -1;
+  let matches = [];
+  function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
+  function render() {
+    const q = fold(input.value.trim());
+    if (q.length < 2) { close(); return; }
+    matches = data.items.filter((item) => fold(`${item.n} ${item.a}`).includes(q)).slice(0, 6);
+    list.innerHTML = matches.length
+      ? matches.map((item, i) => `<li role="option" id="hf-${i}"><a href="${item.u}"><span><b>${item.n}</b><small>${item.a}</small></span><em>${data.from} €${item.p}</em></a></li>`).join("")
+      : `<li class="hotel-finder-empty"><a href="#booking">${data.empty}</a></li>`;
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    active = -1;
+  }
+  function highlight(next) {
+    const items = list.querySelectorAll("[role=option]");
+    if (!items.length) return;
+    active = (next + items.length) % items.length;
+    items.forEach((el, i) => el.classList.toggle("is-active", i === active));
+    input.setAttribute("aria-activedescendant", items[active].id);
+  }
+  input.addEventListener("input", render);
+  input.addEventListener("focus", render);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") { event.preventDefault(); highlight(active + 1); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); highlight(active - 1); }
+    else if (event.key === "Enter") {
+      const target = matches[active >= 0 ? active : 0];
+      if (target) { event.preventDefault(); window.location.href = target.u; }
+    } else if (event.key === "Escape") close();
+  });
+  document.addEventListener("click", (event) => { if (!root.contains(event.target)) close(); });
+})();
+
+/* Mobile bar: show once the booking form has scrolled out of view. */
+(function mobileBar() {
+  const bar = document.querySelector("[data-mobile-bar]");
+  const form = document.querySelector("#booking");
+  if (!bar || !form || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([entry]) => {
+    bar.classList.toggle("is-visible", !entry.isIntersecting && entry.boundingClientRect.top < 0);
+  }).observe(form);
+})();
