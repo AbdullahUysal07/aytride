@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-design-v2";
+const buildStamp = "20261212-design-v3";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -1158,11 +1158,11 @@ function homeSchema(language) {
 
 // ---- Homepage: fare board, hotel finder, mobile bar -----------------------
 const fareRegions = [
-  { name: "Antalya city & Lara", ids: ["lara", "kundu", "oldtown", "konyaalti"] },
-  { name: "Belek & Kadriye", ids: ["belek", "kadriye"] },
-  { name: "Side & Manavgat", ids: ["side", "manavgat", "kumkoy", "colakli", "evrenseki"] },
-  { name: "Kemer coast", ids: ["beldibi", "goynuk", "kemer", "kiris", "camyuva", "tekirova"] },
-  { name: "Alanya coast", ids: ["okurcalar", "avsallar", "turkler", "konakli", "alanya", "mahmutlar"] }
+  { name: { en: "Antalya city & Lara", de: "Antalya Stadt & Lara", pl: "Antalya miasto i Lara", ru: "Анталья и Лара", nl: "Antalya stad & Lara" }, ids: ["lara", "kundu", "oldtown", "konyaalti"] },
+  { name: { en: "Belek & Kadriye", de: "Belek & Kadriye", pl: "Belek i Kadriye", ru: "Белек и Кадрие", nl: "Belek & Kadriye" }, ids: ["belek", "kadriye"] },
+  { name: { en: "Side & Manavgat", de: "Side & Manavgat", pl: "Side i Manavgat", ru: "Сиде и Манавгат", nl: "Side & Manavgat" }, ids: ["side", "manavgat", "kumkoy", "colakli", "evrenseki"] },
+  { name: { en: "Kemer coast", de: "Kemer-Küste", pl: "Wybrzeże Kemer", ru: "Побережье Кемера", nl: "Kust van Kemer" }, ids: ["beldibi", "goynuk", "kemer", "kiris", "camyuva", "tekirova"] },
+  { name: { en: "Alanya coast", de: "Alanya-Küste", pl: "Wybrzeże Alanyi", ru: "Побережье Аланьи", nl: "Kust van Alanya" }, ids: ["okurcalar", "avsallar", "turkler", "konakli", "alanya", "mahmutlar"] }
 ];
 
 const homeUi = {
@@ -1210,15 +1210,16 @@ function fareBoard(language) {
     const range = (a, unit) => Math.min(...a) === Math.max(...a) ? `${Math.min(...a)} ${unit}` : `${Math.min(...a)}–${Math.max(...a)} ${unit}`;
     const uniform = new Set(routes.map((r) => r.prices["standard-sedan"])).size === 1;
     const lead = routes[0];
+    const regionName = region.name[language] || region.name.en;
     return `<article class="fare-row">
           <div class="fare-place">
-            <h3>${escapeHtml(region.name)}</h3>
+            <h3>${escapeHtml(regionName)}</h3>
             <p>${range(km, "km")} · ${range(mins, "min")}</p>
           </div>
           <div class="fare-price"><small>${escapeHtml(ui.sedan)}</small><strong>${uniform ? "" : `<span>${escapeHtml(ui.from)}</span> `}€${minS}</strong></div>
           <div class="fare-price"><small>${escapeHtml(ui.vip)}</small><strong>${uniform ? "" : `<span>${escapeHtml(ui.from)}</span> `}€${minV}</strong></div>
           <button type="button" class="fare-book" data-route="${lead.id}">${escapeHtml(ui.book)}</button>
-          <nav class="fare-stops" aria-label="${escapeHtml(region.name)}">${routes.map((r) => {
+          <nav class="fare-stops" aria-label="${escapeHtml(regionName)}">${routes.map((r) => {
             const href = routePath(r, language) || routePath(r, "en");
             const label = `${r.destination}${uniform ? "" : ` €${r.prices["standard-sedan"]}`}`;
             return href ? `<a href="${href}">${escapeHtml(label)}</a>` : `<span>${escapeHtml(label)}</span>`;
