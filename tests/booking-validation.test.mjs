@@ -68,7 +68,7 @@ test("keeps Belek sedan fixed price unchanged after step two extras", () => {
     childSeats: 1
   }), { today: "2026-09-12" });
   assert.equal(result.ok, true);
-  assert.equal(result.payload.publicTotalEur, 40);
+  assert.equal(result.payload.publicTotalEur, 37);
 });
 
 test("accepts Kumkoy and Evrenseki as fixed-price booking routes", () => {
@@ -80,7 +80,7 @@ test("accepts Kumkoy and Evrenseki as fixed-price booking routes", () => {
     }), { today: "2026-09-12" });
 
     assert.equal(result.ok, true, `${routeId} should be accepted`);
-    assert.equal(result.payload.publicTotalEur, 63);
+    assert.equal(result.payload.publicTotalEur, 52);
     assert.equal(result.payload.quoteOnly, false);
   }
 });

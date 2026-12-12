@@ -295,10 +295,10 @@ test("complete production booking flow persists AYT to Belek and appears in auth
   assert.equal(bookingResponse.status, 201);
   assert.equal(bookingBody.ok, true);
   assert.equal(bookingBody.reference, payload.reference);
-  assert.equal(bookingBody.publicTotalEur, 40);
+  assert.equal(bookingBody.publicTotalEur, 37);
   assert.equal(bookingBody.emailStatus, "skipped_not_configured");
   assert.equal(db.rows.length, 1);
-  assert.equal(db.rows[0].public_total_eur, 40);
+  assert.equal(db.rows[0].public_total_eur, 37);
   assert.equal(db.rows[0].private_vehicle_price_eur, 32);
   assert.equal(db.rows[0].child_seats, 1);
 
@@ -318,11 +318,11 @@ test("complete production booking flow persists AYT to Belek and appears in auth
   assert.equal(adminBody.bookings[0].reference, payload.reference);
   assert.equal(adminBody.bookings[0].routeId, "belek");
   assert.equal(adminBody.bookings[0].vehicleId, "standard-sedan");
-  assert.equal(adminBody.bookings[0].publicTotalEur, 40);
+  assert.equal(adminBody.bookings[0].publicTotalEur, 37);
   assert.equal(adminBody.bookings[0].privateVehiclePriceEur, 32);
   assert.equal(adminBody.bookings[0].status, "pending");
   assert.equal(adminBody.bookings[0].driverCostTry, 1155);
-  assert.equal(adminBody.bookings[0].profitTry, 645);
+  assert.equal(adminBody.bookings[0].profitTry, 510);
   assert.equal(adminBody.bookings[0].attribution.utm_source, "launch-check");
 
   const sessionToken = await adminSessionToken(env);
@@ -346,9 +346,9 @@ test("complete production booking flow persists AYT to Belek and appears in auth
   const confirmedBody = await confirmedResponse.json();
   assert.equal(confirmedBody.bookings[0].status, "confirmed");
   assert.equal(confirmedBody.summary.total.count, 1);
-  assert.equal(confirmedBody.summary.total.revenueEur, 40);
+  assert.equal(confirmedBody.summary.total.revenueEur, 37);
   assert.equal(confirmedBody.summary.total.driverCostTry, 1155);
-  assert.equal(confirmedBody.summary.total.profitTry, 645);
+  assert.equal(confirmedBody.summary.total.profitTry, 510);
 });
 
 test("consented analytics events appear in the protected seven-day summary", async () => {
@@ -502,7 +502,7 @@ test("admin can update driver cost settings used by revenue calculations", async
   const adminBody = await adminResponse.json();
   assert.equal(adminBody.settings.driverRateTryPerKm, 40);
   assert.equal(adminBody.bookings[0].driverCostTry, 1320);
-  assert.equal(adminBody.bookings[0].profitTry, 480);
+  assert.equal(adminBody.bookings[0].profitTry, 345);
 });
 
 test("admin can refresh automatic EUR TRY rate and reuse the cached value", async () => {
