@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="nl-NL" href="https://aytride.com/nl/">
   <link rel="alternate" hreflang="x-default" href="https://aytride.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/site.css?v=20261212-design-v3">
-  <script src="/assets/catalog.js?v=20261212-design-v3"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261212-design-v4">
+  <script src="/assets/catalog.js?v=20261212-design-v4"></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -107,6 +107,7 @@
     }
   ]
 }</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist der Transfer privat?","acceptedAnswer":{"@type":"Answer","text":"Ja. Das Fahrzeug fährt nur Ihre Gruppe, ohne Zwischenstopps für andere Gäste."}},{"@type":"Question","name":"Was passiert bei Flugverspätung?","acceptedAnswer":{"@type":"Answer","text":"Geben Sie Ihre Flugnummer an. Die Abholung richtet sich nach der tatsächlichen Ankunftszeit."}},{"@type":"Question","name":"Wie finde ich meinen Fahrer?","acceptedAnswer":{"@type":"Answer","text":"Den Treffpunkt senden wir vor der Reise per WhatsApp. Ihr Fahrer wartet am Ausgang der Ankunftshalle."}},{"@type":"Question","name":"Wie bezahle ich?","acceptedAnswer":{"@type":"Answer","text":"Sie zahlen nach der Fahrt. Für die Buchung sind keine Online-Zahlung und keine Kartendaten nötig."}},{"@type":"Question","name":"Kann ich meine Buchung ändern?","acceptedAnswer":{"@type":"Answer","text":"Ja. Schicken Sie uns per WhatsApp Ihre Buchungsnummer und die neuen Angaben."}}]}</script>
 </head>
 <body class="home-page">
 
@@ -386,52 +387,60 @@
       </div>
     </section>
 
-    <section class="hotel-showcase">
+    <section class="vehicles-section" aria-labelledby="vehiclesTitle">
       <div class="shell">
-        <div class="section-head hotel-showcase-head">
-          <div><p class="mini-label">Hotel-Abholgebiete</p><h2>Transfers zu Antalyas Hotelregionen</h2></div>
-          <p class="section-copy">Wählen Sie zuerst die Hotelregion und geben Sie danach Hotel, Lobby oder Villa im Formular an.</p>
-        </div>
-        <div class="hotel-card-grid">
-          <a class="hotel-area-card" href="/de/flughafen-antalya-lara-transfer/">
-            <img src="/assets/routes/lara-kundu.jpg" alt="Lara &amp; Kundu hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotel-Abholgebiete</small><strong>Lara &amp; Kundu</strong><em>Beach resorts and Aksu hotels</em><b>Route ansehen <span aria-hidden="true">→</span></b></span>
-          </a><a class="hotel-area-card" href="/de/flughafen-antalya-belek-transfer/">
-            <img src="/assets/routes/belek-kadriye.jpg" alt="Belek &amp; Kadriye hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotel-Abholgebiete</small><strong>Belek &amp; Kadriye</strong><em>Golf resorts and family stays</em><b>Route ansehen <span aria-hidden="true">→</span></b></span>
-          </a><a class="hotel-area-card" href="/de/flughafen-antalya-side-transfer/">
-            <img src="/assets/routes/side-manavgat.jpg" alt="Side &amp; Manavgat hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotel-Abholgebiete</small><strong>Side &amp; Manavgat</strong><em>Coastal hotels and historic Side</em><b>Route ansehen <span aria-hidden="true">→</span></b></span>
-          </a><a class="hotel-area-card" href="/de/flughafen-antalya-kumkoy-transfer/">
-            <img src="/assets/routes/side-manavgat.jpg" alt="Kumköy hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotel-Abholgebiete</small><strong>Kumköy</strong><em>Beachfront resorts west of Side</em><b>Route ansehen <span aria-hidden="true">→</span></b></span>
-          </a><a class="hotel-area-card" href="/de/flughafen-antalya-evrenseki-transfer/">
-            <img src="/assets/routes/belek-kadriye.jpg" alt="Evrenseki hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotel-Abholgebiete</small><strong>Evrenseki</strong><em>Resort hotels between Çolaklı and Kumköy</em><b>Route ansehen <span aria-hidden="true">→</span></b></span>
-          </a>
+        <div class="section-head compact"><div><h2 id="vehiclesTitle">Ihr Fahrzeug, passend zur Gruppengröße</h2></div><p class="section-copy">Jeder Transfer ist privat: Das Fahrzeug fährt nur Ihre Gruppe, direkt vom Flughafen zum Hotel.</p></div>
+        <div class="vehicle-grid">
+        <article class="vehicle-card">
+          <img src="/assets/comfort-sedan-egea.jpg" alt="White mid-segment sedan used as an Antalya airport transfer vehicle" loading="lazy" width="640" height="420">
+          <div class="vehicle-body">
+            <div class="vehicle-top"><h3>Standard Sedan</h3><p class="vehicle-price"><span>ab</span> €27</p></div>
+            <p>Für Paare und kleine Familien mit normalem Gepäck.</p>
+            <ul class="vehicle-specs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>3 Personen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V4.5h6V7M9 20v1M15 20v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>3 Koffer</li></ul>
+          </div>
+        </article>
+        <article class="vehicle-card">
+          <img src="/assets/ayt-ride-transfer.jpg" alt="Black VIP van used for private Antalya airport transfers" loading="lazy" width="640" height="420">
+          <div class="vehicle-body">
+            <div class="vehicle-top"><h3>VIP Van</h3><p class="vehicle-price"><span>ab</span> €35</p></div>
+            <p>Für Familien, Gruppen, Golfbags und mehr Gepäck.</p>
+            <ul class="vehicle-specs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>6 Personen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V4.5h6V7M9 20v1M15 20v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>6 Koffer</li></ul>
+          </div>
+        </article>
         </div>
       </div>
     </section>
 
-    <section class="visual-band" aria-labelledby="servicePanelTitle">
-      <div class="shell">
-        <div class="service-panel-head">
-          <div>
-            <p class="mini-label">PRIVATE TRANSFER SERVICE</p>
-            <h2 id="servicePanelTitle">Everything clear before pickup</h2>
-          </div>
-          <p>Route, vehicle, arrival details and payment are collected in one simple request.</p>
+    <section class="how-section" aria-labelledby="howTitle">
+      <div class="shell how-grid">
+        <div>
+          <h2 id="howTitle">So funktioniert Ihr Transfer</h2>
+          <ol class="how-steps">
+            <li><h3>Strecke und Fahrzeug wählen</h3><p>Region oder Hotel, Datum und Anzahl der Personen auswählen.</p></li>
+            <li><h3>Details senden</h3><p>Flugnummer und Hotel angeben. Das dauert etwa eine Minute.</p></li>
+            <li><h3>Bestätigung per WhatsApp</h3><p>Wir bestätigen Abholzeit und Treffpunkt vor Ihrer Reise.</p></li>
+            <li><h3>Fahrer treffen</h3><p>Ihr Fahrer empfängt Sie in der Ankunftshalle und bringt Sie zum Hotel.</p></li>
+          </ol>
         </div>
-        <div class="promise-grid">
-          <article><span class="icon-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div class="promise-copy"><small>CONFIRMATION</small><h3>WhatsApp first</h3><p>Your request reaches the transfer team with all journey details.</p></div></article>
-          <article><span class="icon-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 7.8c.9-.3 1.4.8.6 1.3L8.4 17l-3.1-1.5L2.5 13.5zM9 9.2 6.4 4.8l2-.6 5.1 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 20h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="promise-copy"><small>PICKUP READY</small><h3>Flight-aware pickup</h3><p>Flight number and arrival time are included before confirmation.</p></div></article>
-          <article><span class="icon-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div class="promise-copy"><small>NO ONLINE CARD</small><h3>Pay on arrival</h3><p>No online checkout is required before your journey.</p></div></article>
-          <article><span class="icon-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg></span><div class="promise-copy"><small>PRICE FIRST</small><h3>Fixed route price</h3><p>Covered routes show the total vehicle price before booking.</p></div></article>
+        <aside class="pay-card">
+          <span class="pay-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <h3>Bezahlung nach der Fahrt</h3>
+          <p>Keine Kartendaten, keine Vorauszahlung. Sie sehen den vollen Preis vor der Buchung und zahlen bei Ankunft.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Festpreis pro Fahrzeug</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Keine Online-Kartenzahlung</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Flugnummer wird verfolgt</li></ul>
+          <a class="pay-cta" href="#booking">Preis sehen</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="home-faq" aria-labelledby="homeFaqTitle">
+      <div class="shell home-faq-grid">
+        <h2 id="homeFaqTitle">Fragen vor der Buchung</h2>
+        <div class="home-faq-list">
+          <details><summary>Ist der Transfer privat?</summary><p>Ja. Das Fahrzeug fährt nur Ihre Gruppe, ohne Zwischenstopps für andere Gäste.</p></details>
+          <details><summary>Was passiert bei Flugverspätung?</summary><p>Geben Sie Ihre Flugnummer an. Die Abholung richtet sich nach der tatsächlichen Ankunftszeit.</p></details>
+          <details><summary>Wie finde ich meinen Fahrer?</summary><p>Den Treffpunkt senden wir vor der Reise per WhatsApp. Ihr Fahrer wartet am Ausgang der Ankunftshalle.</p></details>
+          <details><summary>Wie bezahle ich?</summary><p>Sie zahlen nach der Fahrt. Für die Buchung sind keine Online-Zahlung und keine Kartendaten nötig.</p></details>
+          <details><summary>Kann ich meine Buchung ändern?</summary><p>Ja. Schicken Sie uns per WhatsApp Ihre Buchungsnummer und die neuen Angaben.</p></details>
         </div>
       </div>
     </section>
@@ -472,6 +481,6 @@
     <a class="mobile-bar-wa" href="https://wa.me/16838502742" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>WhatsApp</span></a>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/app.js?v=20261212-design-v3"></script>
+  <script src="/assets/app.js?v=20261212-design-v4"></script>
 </body>
 </html>

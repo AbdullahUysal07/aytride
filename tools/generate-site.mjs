@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-design-v3";
+const buildStamp = "20261212-design-v4";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -1241,6 +1241,147 @@ function mobileBar(language) {
 }
 // ---------------------------------------------------------------------------
 
+
+// ---- Homepage trust sections ---------------------------------------------
+const trustCopy = {
+  en: {
+    vehiclesTitle: "Your car, chosen by group size",
+    vehiclesIntro: "Every transfer is private: the vehicle carries only your group, straight from the airport to your hotel.",
+    pax: "passengers", bags: "suitcases", from: "from",
+    sedanText: "For couples and small families with normal luggage.",
+    vanText: "For families, groups, golf bags and extra luggage.",
+    stepsTitle: "How your transfer works",
+    steps: [["Choose route and car", "Pick your area or hotel, the date and the number of passengers."], ["Send your details", "Add your flight number and hotel. It takes about a minute."], ["Get confirmation on WhatsApp", "We confirm the pickup time and meeting point before your trip."], ["Meet your driver", "Your driver meets you at arrivals and takes you to the hotel."]],
+    payTitle: "Pay after the ride",
+    payText: "No card details and no prepayment. You see the full price before you book and pay when you arrive.",
+    payPoints: ["Price fixed per vehicle", "No online card needed", "Flight number tracked"],
+    faqTitle: "Questions before you book",
+    faq: [["Is the transfer private?", "Yes. The vehicle is only for your group. There are no shared stops on the way."], ["What if my flight is delayed?", "Add your flight number to the booking. Your pickup is planned around the real arrival time."], ["How do I find my driver?", "We send the meeting point on WhatsApp before your trip. Your driver meets you at the arrivals exit."], ["How do I pay?", "You pay after the ride. No online payment or card details are needed to book."], ["Can I change my booking?", "Yes. Send us a WhatsApp message with your booking reference and the new details."]]
+  },
+  de: {
+    vehiclesTitle: "Ihr Fahrzeug, passend zur Gruppengröße",
+    vehiclesIntro: "Jeder Transfer ist privat: Das Fahrzeug fährt nur Ihre Gruppe, direkt vom Flughafen zum Hotel.",
+    pax: "Personen", bags: "Koffer", from: "ab",
+    sedanText: "Für Paare und kleine Familien mit normalem Gepäck.",
+    vanText: "Für Familien, Gruppen, Golfbags und mehr Gepäck.",
+    stepsTitle: "So funktioniert Ihr Transfer",
+    steps: [["Strecke und Fahrzeug wählen", "Region oder Hotel, Datum und Anzahl der Personen auswählen."], ["Details senden", "Flugnummer und Hotel angeben. Das dauert etwa eine Minute."], ["Bestätigung per WhatsApp", "Wir bestätigen Abholzeit und Treffpunkt vor Ihrer Reise."], ["Fahrer treffen", "Ihr Fahrer empfängt Sie in der Ankunftshalle und bringt Sie zum Hotel."]],
+    payTitle: "Bezahlung nach der Fahrt",
+    payText: "Keine Kartendaten, keine Vorauszahlung. Sie sehen den vollen Preis vor der Buchung und zahlen bei Ankunft.",
+    payPoints: ["Festpreis pro Fahrzeug", "Keine Online-Kartenzahlung", "Flugnummer wird verfolgt"],
+    faqTitle: "Fragen vor der Buchung",
+    faq: [["Ist der Transfer privat?", "Ja. Das Fahrzeug fährt nur Ihre Gruppe, ohne Zwischenstopps für andere Gäste."], ["Was passiert bei Flugverspätung?", "Geben Sie Ihre Flugnummer an. Die Abholung richtet sich nach der tatsächlichen Ankunftszeit."], ["Wie finde ich meinen Fahrer?", "Den Treffpunkt senden wir vor der Reise per WhatsApp. Ihr Fahrer wartet am Ausgang der Ankunftshalle."], ["Wie bezahle ich?", "Sie zahlen nach der Fahrt. Für die Buchung sind keine Online-Zahlung und keine Kartendaten nötig."], ["Kann ich meine Buchung ändern?", "Ja. Schicken Sie uns per WhatsApp Ihre Buchungsnummer und die neuen Angaben."]]
+  },
+  pl: {
+    vehiclesTitle: "Samochód dobrany do liczby osób",
+    vehiclesIntro: "Każdy transfer jest prywatny: pojazd wiezie tylko Twoją grupę, prosto z lotniska do hotelu.",
+    pax: "osoby", bags: "walizki", from: "od",
+    sedanText: "Dla par i małych rodzin ze zwykłym bagażem.",
+    vanText: "Dla rodzin, grup, toreb golfowych i większego bagażu.",
+    stepsTitle: "Jak działa transfer",
+    steps: [["Wybierz trasę i auto", "Wybierz okolicę lub hotel, datę i liczbę osób."], ["Wyślij szczegóły", "Podaj numer lotu i hotel. To zajmuje około minuty."], ["Potwierdzenie przez WhatsApp", "Potwierdzamy godzinę odbioru i miejsce spotkania przed podróżą."], ["Spotkaj kierowcę", "Kierowca czeka w hali przylotów i zawozi Cię do hotelu."]],
+    payTitle: "Płatność po przejeździe",
+    payText: "Bez danych karty i bez przedpłaty. Pełną cenę widzisz przed rezerwacją, a płacisz po przyjeździe.",
+    payPoints: ["Stała cena za pojazd", "Bez płatności kartą online", "Śledzimy numer lotu"],
+    faqTitle: "Pytania przed rezerwacją",
+    faq: [["Czy transfer jest prywatny?", "Tak. Pojazd jest tylko dla Twojej grupy, bez przystanków dla innych pasażerów."], ["Co jeśli lot się opóźni?", "Podaj numer lotu w rezerwacji. Odbiór planujemy według faktycznej godziny przylotu."], ["Jak znajdę kierowcę?", "Miejsce spotkania wysyłamy przez WhatsApp przed podróżą. Kierowca czeka przy wyjściu z hali przylotów."], ["Jak zapłacić?", "Płacisz po przejeździe. Do rezerwacji nie potrzeba płatności online ani danych karty."], ["Czy mogę zmienić rezerwację?", "Tak. Wyślij nam na WhatsApp numer rezerwacji i nowe szczegóły."]]
+  },
+  ru: {
+    vehiclesTitle: "Автомобиль под размер вашей группы",
+    vehiclesIntro: "Каждый трансфер индивидуальный: в машине только ваша группа, прямо из аэропорта до отеля.",
+    pax: "пассажира", bags: "чемодана", from: "от",
+    sedanText: "Для пар и небольших семей с обычным багажом.",
+    vanText: "Для семей, групп, гольф-сумок и большого багажа.",
+    stepsTitle: "Как проходит трансфер",
+    steps: [["Выберите маршрут и машину", "Укажите район или отель, дату и число пассажиров."], ["Отправьте данные", "Добавьте номер рейса и отель. Это займёт около минуты."], ["Подтверждение в WhatsApp", "Мы подтверждаем время и место встречи до поездки."], ["Встреча с водителем", "Водитель встречает вас в зоне прилёта и везёт в отель."]],
+    payTitle: "Оплата после поездки",
+    payText: "Без данных карты и без предоплаты. Вы видите полную цену до бронирования и платите по прибытии.",
+    payPoints: ["Фиксированная цена за машину", "Без оплаты картой онлайн", "Отслеживаем номер рейса"],
+    faqTitle: "Вопросы перед бронированием",
+    faq: [["Трансфер индивидуальный?", "Да. Машина только для вашей группы, без остановок для других пассажиров."], ["Что если рейс задержится?", "Укажите номер рейса. Встреча планируется на фактическое время прилёта."], ["Как найти водителя?", "Место встречи пришлём в WhatsApp до поездки. Водитель ждёт у выхода из зоны прилёта."], ["Как оплатить?", "Оплата после поездки. Для бронирования не нужны онлайн-оплата и данные карты."], ["Можно изменить бронирование?", "Да. Напишите нам в WhatsApp номер брони и новые данные."]]
+  },
+  nl: {
+    vehiclesTitle: "Uw auto, gekozen op groepsgrootte",
+    vehiclesIntro: "Elke transfer is privé: het voertuig rijdt alleen uw groep, direct van de luchthaven naar uw hotel.",
+    pax: "personen", bags: "koffers", from: "vanaf",
+    sedanText: "Voor stellen en kleine gezinnen met normale bagage.",
+    vanText: "Voor gezinnen, groepen, golftassen en extra bagage.",
+    stepsTitle: "Zo werkt uw transfer",
+    steps: [["Kies route en auto", "Kies uw regio of hotel, de datum en het aantal personen."], ["Stuur uw gegevens", "Vul uw vluchtnummer en hotel in. Dat duurt ongeveer een minuut."], ["Bevestiging via WhatsApp", "We bevestigen ophaaltijd en ontmoetingspunt vóór uw reis."], ["Ontmoet uw chauffeur", "Uw chauffeur wacht bij de aankomsthal en brengt u naar het hotel."]],
+    payTitle: "Betalen na de rit",
+    payText: "Geen kaartgegevens en geen vooruitbetaling. U ziet de volledige prijs vooraf en betaalt bij aankomst.",
+    payPoints: ["Vaste prijs per voertuig", "Geen online kaartbetaling", "Vluchtnummer wordt gevolgd"],
+    faqTitle: "Vragen voor het boeken",
+    faq: [["Is de transfer privé?", "Ja. Het voertuig is alleen voor uw groep, zonder tussenstops voor andere reizigers."], ["Wat als mijn vlucht vertraagd is?", "Vul uw vluchtnummer in. Het ophalen wordt afgestemd op de werkelijke aankomsttijd."], ["Hoe vind ik mijn chauffeur?", "Het ontmoetingspunt sturen we vóór de reis via WhatsApp. Uw chauffeur wacht bij de uitgang van de aankomsthal."], ["Hoe betaal ik?", "U betaalt na de rit. Voor het boeken zijn geen online betaling of kaartgegevens nodig."], ["Kan ik mijn boeking wijzigen?", "Ja. Stuur ons via WhatsApp uw boekingsnummer en de nieuwe gegevens."]]
+  }
+};
+
+const extraIcons = {
+  user: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  bag: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V4.5h6V7M9 20v1M15 20v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+
+function vehiclesSection(language) {
+  const t = trustCopy[language] || trustCopy.en;
+  const prices = (id) => Math.min(...catalog.routes.filter((r) => r.available && !r.quoteOnly && r.prices?.[id]).map((r) => r.prices[id]));
+  const cards = catalog.vehicles.map((v) => `<article class="vehicle-card">
+          <img src="${escapeHtml(v.image)}" alt="${escapeHtml(v.imageAlt || v.name)}" loading="lazy" width="640" height="420">
+          <div class="vehicle-body">
+            <div class="vehicle-top"><h3>${escapeHtml(v.name)}</h3><p class="vehicle-price"><span>${escapeHtml(t.from)}</span> €${prices(v.id)}</p></div>
+            <p>${escapeHtml(v.id === "vip-van" ? t.vanText : t.sedanText)}</p>
+            <ul class="vehicle-specs"><li>${extraIcons.user}${v.passengers} ${escapeHtml(t.pax)}</li><li>${extraIcons.bag}${v.luggage} ${escapeHtml(t.bags)}</li></ul>
+          </div>
+        </article>`).join("\n        ");
+  return `<section class="vehicles-section" aria-labelledby="vehiclesTitle">
+      <div class="shell">
+        <div class="section-head compact"><div><h2 id="vehiclesTitle">${escapeHtml(t.vehiclesTitle)}</h2></div><p class="section-copy">${escapeHtml(t.vehiclesIntro)}</p></div>
+        <div class="vehicle-grid">
+        ${cards}
+        </div>
+      </div>
+    </section>`;
+}
+
+function howItWorksSection(language) {
+  const t = trustCopy[language] || trustCopy.en;
+  return `<section class="how-section" aria-labelledby="howTitle">
+      <div class="shell how-grid">
+        <div>
+          <h2 id="howTitle">${escapeHtml(t.stepsTitle)}</h2>
+          <ol class="how-steps">
+            ${t.steps.map(([title, text]) => `<li><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></li>`).join("\n            ")}
+          </ol>
+        </div>
+        <aside class="pay-card">
+          <span class="pay-icon">${icons.cash}</span>
+          <h3>${escapeHtml(t.payTitle)}</h3>
+          <p>${escapeHtml(t.payText)}</p>
+          <ul>${t.payPoints.map((p) => `<li>${extraIcons.check}${escapeHtml(p)}</li>`).join("")}</ul>
+          <a class="pay-cta" href="#booking">${escapeHtml((homeUi[language] || homeUi.en).barPrice)}</a>
+        </aside>
+      </div>
+    </section>`;
+}
+
+function homeFaqSection(language) {
+  const t = trustCopy[language] || trustCopy.en;
+  return `<section class="home-faq" aria-labelledby="homeFaqTitle">
+      <div class="shell home-faq-grid">
+        <h2 id="homeFaqTitle">${escapeHtml(t.faqTitle)}</h2>
+        <div class="home-faq-list">
+          ${t.faq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("\n          ")}
+        </div>
+      </div>
+    </section>`;
+}
+
+function homeFaqSchema(language) {
+  const t = trustCopy[language] || trustCopy.en;
+  return JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+}
+// ---------------------------------------------------------------------------
+
 function homePage(language) {
   const l = languages[language];
   const canonical = `${catalog.baseUrl}${l.homePath}`;
@@ -1267,6 +1408,7 @@ function homePage(language) {
   <link rel="stylesheet" href="/assets/site.css?v=${buildStamp}">
   <script src="/assets/catalog.js?v=${buildStamp}"></script>
   <script type="application/ld+json">${homeSchema(language)}</script>
+  <script type="application/ld+json">${homeFaqSchema(language)}</script>
 </head>
 <body class="home-page">
 ${header(language)}
@@ -1299,25 +1441,11 @@ ${header(language)}
       </div>
     </section>
 
-    ${hotelAreaShowcase(language)}
+    ${vehiclesSection(language)}
 
-    <section class="visual-band" aria-labelledby="servicePanelTitle">
-      <div class="shell">
-        <div class="service-panel-head">
-          <div>
-            <p class="mini-label">PRIVATE TRANSFER SERVICE</p>
-            <h2 id="servicePanelTitle">Everything clear before pickup</h2>
-          </div>
-          <p>Route, vehicle, arrival details and payment are collected in one simple request.</p>
-        </div>
-        <div class="promise-grid">
-          <article><span class="icon-dot">${icons.chat}</span><div class="promise-copy"><small>CONFIRMATION</small><h3>WhatsApp first</h3><p>Your request reaches the transfer team with all journey details.</p></div></article>
-          <article><span class="icon-dot">${icons.plane}</span><div class="promise-copy"><small>PICKUP READY</small><h3>Flight-aware pickup</h3><p>Flight number and arrival time are included before confirmation.</p></div></article>
-          <article><span class="icon-dot">${icons.cash}</span><div class="promise-copy"><small>NO ONLINE CARD</small><h3>Pay on arrival</h3><p>No online checkout is required before your journey.</p></div></article>
-          <article><span class="icon-dot">${icons.tag}</span><div class="promise-copy"><small>PRICE FIRST</small><h3>Fixed route price</h3><p>Covered routes show the total vehicle price before booking.</p></div></article>
-        </div>
-      </div>
-    </section>
+    ${howItWorksSection(language)}
+
+    ${homeFaqSection(language)}
 
     <section class="blog-preview">
       <div class="shell">
@@ -1888,7 +2016,8 @@ blogPosts.forEach((post) => write(`blog/${post.slug}/index.html`, blogPostPage(p
 write("about/index.html", legalPage("about", "About AYT Ride", [
   "AYT Ride is a private Antalya transfer booking brand focused on airport, hotel and resort routes.",
   "The public website shows fixed total prices for covered routes and sends booking requests to the transfer team for confirmation.",
-  "Legal operator, license and official transport company information can be displayed here when verified business details are supplied."
+  "Every transfer is private: the vehicle carries only your group, directly from Antalya Airport (AYT) to your hotel, villa or address.",
+  "You see the full vehicle price before booking, the pickup is confirmed on WhatsApp, and payment is made after the ride."
 ]));
 write("contact/index.html", legalPage("contact", "Contact AYT Ride", [
   "For bookings and route questions, contact AYT Ride by WhatsApp or email.",

@@ -5217,3 +5217,61 @@ textarea:hover,
 @media (prefers-reduced-motion: reduce) { .mobile-bar { transition: none; } }
 /* Let the hotel finder dropdown extend past the hero. */
 .home-page .hero { overflow: visible; z-index: 3; }
+
+/* Trust sections (vehicles, steps, pay after ride, FAQ) */
+.vehicles-section { padding: 72px 0; background: #fff; }
+.vehicles-section .section-head h2, .how-section h2, .home-faq h2 { margin: 0; color: #112942; font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.08; }
+.vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.vehicle-card { overflow: hidden; border: 1px solid #d6e2ec; border-radius: 12px; background: #fff; }
+.vehicle-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8eef4; }
+.vehicle-body { padding: 22px 24px 24px; }
+.vehicle-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.vehicle-top h3 { margin: 0; color: #112942; font-size: 1.35rem; }
+.vehicle-price { margin: 0; color: #087452; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.vehicle-price span { color: #667085; font-size: .8rem; font-weight: 600; }
+.vehicle-body > p { margin: 8px 0 16px; color: #475467; }
+.vehicle-specs { display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; color: #23415f; font-weight: 700; }
+.vehicle-specs li { display: flex; align-items: center; gap: 7px; }
+.vehicle-specs svg { width: 20px; height: 20px; color: #0e8a62; }
+
+.how-section { padding: 76px 0; background: #f4f7fb; }
+.how-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.how-steps { margin: 30px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.how-steps li { position: relative; padding: 0 0 26px 62px; counter-increment: step; }
+.how-steps li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #10263f; color: #fff; font-weight: 800; }
+.how-steps li:not(:last-child)::after { content: ""; position: absolute; top: 46px; bottom: 6px; left: 19px; width: 2px; background: #cfdbe6; }
+.how-steps h3 { margin: 6px 0 4px; color: #112942; font-size: 1.12rem; }
+.how-steps p { margin: 0; color: #475467; }
+.pay-card { position: sticky; top: 24px; padding: 32px; border-radius: 14px; background: #10263f; color: #d7e4f0; box-shadow: 0 24px 50px rgba(16,38,63,.22); }
+.pay-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: rgba(139,231,197,.14); color: #8be7c5; }
+.pay-icon svg { width: 28px; height: 28px; }
+.pay-card h3 { margin: 18px 0 8px; color: #fff; font-size: 1.7rem; line-height: 1.15; }
+.pay-card > p { margin: 0 0 18px; line-height: 1.6; }
+.pay-card ul { margin: 0 0 24px; padding: 0; list-style: none; }
+.pay-card li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(215,228,240,.14); color: #fff; font-weight: 650; }
+.pay-card li svg { flex: none; width: 20px; height: 20px; color: #8be7c5; }
+.pay-cta { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 8px; background: #16a77b; color: #fff; font-weight: 800; text-decoration: none; }
+.pay-cta:hover { background: #12805c; }
+.pay-cta:focus-visible { outline: 3px solid #8be7c5; outline-offset: 3px; }
+
+.home-faq { padding: 76px 0; background: #fff; }
+.home-faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 48px; align-items: start; }
+.home-faq-list details { border-bottom: 1px solid #e3eaf1; }
+.home-faq-list details:first-child { border-top: 1px solid #e3eaf1; }
+.home-faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; color: #112942; font-size: 1.06rem; font-weight: 750; cursor: pointer; list-style: none; }
+.home-faq-list summary::-webkit-details-marker { display: none; }
+.home-faq-list summary::after { content: "+"; flex: none; color: #0e8a62; font-size: 1.5rem; font-weight: 500; line-height: 1; }
+.home-faq-list details[open] summary::after { content: "–"; }
+.home-faq-list summary:focus-visible { outline: 3px solid #1c83d8; outline-offset: 2px; }
+.home-faq-list p { margin: 0 0 18px; color: #475467; line-height: 1.6; }
+
+@media (max-width: 860px) {
+  .vehicle-grid, .how-grid, .home-faq-grid { grid-template-columns: 1fr; }
+  .how-grid, .home-faq-grid { gap: 28px; }
+  .pay-card { position: static; }
+}
+@media (max-width: 720px) {
+  .vehicles-section, .how-section, .home-faq { padding: 52px 0; }
+  .vehicle-body { padding: 18px; }
+  .pay-card { padding: 24px; }
+}

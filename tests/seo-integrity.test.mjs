@@ -145,7 +145,8 @@ test("commercial pages retain a booking path and local destination context", () 
 
   assert.match(laraRoute, /id="booking"/);
   assert.match(laraRoute, /Lara Beach/);
-  assert.match(home, /aria-labelledby="servicePanelTitle"/);
+  assert.match(home, /aria-labelledby="howTitle"/);
+  assert.match(home, /id="booking"/);
   assert.doesNotMatch(home, /guest-confidence/);
 });
 

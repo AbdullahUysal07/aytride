@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="nl-NL" href="https://aytride.com/nl/">
   <link rel="alternate" hreflang="x-default" href="https://aytride.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/site.css?v=20261212-design-v3">
-  <script src="/assets/catalog.js?v=20261212-design-v3"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261212-design-v4">
+  <script src="/assets/catalog.js?v=20261212-design-v4"></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -107,6 +107,7 @@
     }
   ]
 }</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is de transfer privé?","acceptedAnswer":{"@type":"Answer","text":"Ja. Het voertuig is alleen voor uw groep, zonder tussenstops voor andere reizigers."}},{"@type":"Question","name":"Wat als mijn vlucht vertraagd is?","acceptedAnswer":{"@type":"Answer","text":"Vul uw vluchtnummer in. Het ophalen wordt afgestemd op de werkelijke aankomsttijd."}},{"@type":"Question","name":"Hoe vind ik mijn chauffeur?","acceptedAnswer":{"@type":"Answer","text":"Het ontmoetingspunt sturen we vóór de reis via WhatsApp. Uw chauffeur wacht bij de uitgang van de aankomsthal."}},{"@type":"Question","name":"Hoe betaal ik?","acceptedAnswer":{"@type":"Answer","text":"U betaalt na de rit. Voor het boeken zijn geen online betaling of kaartgegevens nodig."}},{"@type":"Question","name":"Kan ik mijn boeking wijzigen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Stuur ons via WhatsApp uw boekingsnummer en de nieuwe gegevens."}}]}</script>
 </head>
 <body class="home-page">
 
@@ -386,52 +387,60 @@
       </div>
     </section>
 
-    <section class="hotel-showcase">
+    <section class="vehicles-section" aria-labelledby="vehiclesTitle">
       <div class="shell">
-        <div class="section-head hotel-showcase-head">
-          <div><p class="mini-label">Hotelophaalgebieden</p><h2>Transfers naar de hotelzones van Antalya</h2></div>
-          <p class="section-copy">Kies eerst de regio en voeg daarna het hotel, de lobby of het villa-adres toe.</p>
-        </div>
-        <div class="hotel-card-grid">
-          <a class="hotel-area-card" href="/nl/antalya-airport-lara-transfer/">
-            <img src="/assets/routes/lara-kundu.jpg" alt="Lara &amp; Kundu hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotelophaalgebieden</small><strong>Lara &amp; Kundu</strong><em>Beach resorts and Aksu hotels</em><b>Route bekijken <span aria-hidden="true">→</span></b></span>
-          </a><a class="hotel-area-card" href="/nl/antalya-airport-belek-transfer/">
-            <img src="/assets/routes/belek-kadriye.jpg" alt="Belek &amp; Kadriye hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotelophaalgebieden</small><strong>Belek &amp; Kadriye</strong><em>Golf resorts and family stays</em><b>Route bekijken <span aria-hidden="true">→</span></b></span>
-          </a><a class="hotel-area-card" href="/nl/antalya-airport-side-transfer/">
-            <img src="/assets/routes/side-manavgat.jpg" alt="Side &amp; Manavgat hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotelophaalgebieden</small><strong>Side &amp; Manavgat</strong><em>Coastal hotels and historic Side</em><b>Route bekijken <span aria-hidden="true">→</span></b></span>
-          </a><a class="hotel-area-card" href="/nl/transfer-luchthaven-antalya-kumkoy/">
-            <img src="/assets/routes/side-manavgat.jpg" alt="Kumköy hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotelophaalgebieden</small><strong>Kumköy</strong><em>Beachfront resorts west of Side</em><b>Route bekijken <span aria-hidden="true">→</span></b></span>
-          </a><a class="hotel-area-card" href="/nl/transfer-luchthaven-antalya-evrenseki/">
-            <img src="/assets/routes/belek-kadriye.jpg" alt="Evrenseki hotel transfer area" loading="lazy">
-            <span class="hotel-area-overlay"></span>
-            <span class="hotel-area-content"><small>Hotelophaalgebieden</small><strong>Evrenseki</strong><em>Resort hotels between Çolaklı and Kumköy</em><b>Route bekijken <span aria-hidden="true">→</span></b></span>
-          </a>
+        <div class="section-head compact"><div><h2 id="vehiclesTitle">Uw auto, gekozen op groepsgrootte</h2></div><p class="section-copy">Elke transfer is privé: het voertuig rijdt alleen uw groep, direct van de luchthaven naar uw hotel.</p></div>
+        <div class="vehicle-grid">
+        <article class="vehicle-card">
+          <img src="/assets/comfort-sedan-egea.jpg" alt="White mid-segment sedan used as an Antalya airport transfer vehicle" loading="lazy" width="640" height="420">
+          <div class="vehicle-body">
+            <div class="vehicle-top"><h3>Standard Sedan</h3><p class="vehicle-price"><span>vanaf</span> €27</p></div>
+            <p>Voor stellen en kleine gezinnen met normale bagage.</p>
+            <ul class="vehicle-specs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>3 personen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V4.5h6V7M9 20v1M15 20v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>3 koffers</li></ul>
+          </div>
+        </article>
+        <article class="vehicle-card">
+          <img src="/assets/ayt-ride-transfer.jpg" alt="Black VIP van used for private Antalya airport transfers" loading="lazy" width="640" height="420">
+          <div class="vehicle-body">
+            <div class="vehicle-top"><h3>VIP Van</h3><p class="vehicle-price"><span>vanaf</span> €35</p></div>
+            <p>Voor gezinnen, groepen, golftassen en extra bagage.</p>
+            <ul class="vehicle-specs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>6 personen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V4.5h6V7M9 20v1M15 20v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>6 koffers</li></ul>
+          </div>
+        </article>
         </div>
       </div>
     </section>
 
-    <section class="visual-band" aria-labelledby="servicePanelTitle">
-      <div class="shell">
-        <div class="service-panel-head">
-          <div>
-            <p class="mini-label">PRIVATE TRANSFER SERVICE</p>
-            <h2 id="servicePanelTitle">Everything clear before pickup</h2>
-          </div>
-          <p>Route, vehicle, arrival details and payment are collected in one simple request.</p>
+    <section class="how-section" aria-labelledby="howTitle">
+      <div class="shell how-grid">
+        <div>
+          <h2 id="howTitle">Zo werkt uw transfer</h2>
+          <ol class="how-steps">
+            <li><h3>Kies route en auto</h3><p>Kies uw regio of hotel, de datum en het aantal personen.</p></li>
+            <li><h3>Stuur uw gegevens</h3><p>Vul uw vluchtnummer en hotel in. Dat duurt ongeveer een minuut.</p></li>
+            <li><h3>Bevestiging via WhatsApp</h3><p>We bevestigen ophaaltijd en ontmoetingspunt vóór uw reis.</p></li>
+            <li><h3>Ontmoet uw chauffeur</h3><p>Uw chauffeur wacht bij de aankomsthal en brengt u naar het hotel.</p></li>
+          </ol>
         </div>
-        <div class="promise-grid">
-          <article><span class="icon-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div class="promise-copy"><small>CONFIRMATION</small><h3>WhatsApp first</h3><p>Your request reaches the transfer team with all journey details.</p></div></article>
-          <article><span class="icon-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 7.8c.9-.3 1.4.8.6 1.3L8.4 17l-3.1-1.5L2.5 13.5zM9 9.2 6.4 4.8l2-.6 5.1 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 20h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="promise-copy"><small>PICKUP READY</small><h3>Flight-aware pickup</h3><p>Flight number and arrival time are included before confirmation.</p></div></article>
-          <article><span class="icon-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div class="promise-copy"><small>NO ONLINE CARD</small><h3>Pay on arrival</h3><p>No online checkout is required before your journey.</p></div></article>
-          <article><span class="icon-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg></span><div class="promise-copy"><small>PRICE FIRST</small><h3>Fixed route price</h3><p>Covered routes show the total vehicle price before booking.</p></div></article>
+        <aside class="pay-card">
+          <span class="pay-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <h3>Betalen na de rit</h3>
+          <p>Geen kaartgegevens en geen vooruitbetaling. U ziet de volledige prijs vooraf en betaalt bij aankomst.</p>
+          <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vaste prijs per voertuig</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen online kaartbetaling</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vluchtnummer wordt gevolgd</li></ul>
+          <a class="pay-cta" href="#booking">Prijs bekijken</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="home-faq" aria-labelledby="homeFaqTitle">
+      <div class="shell home-faq-grid">
+        <h2 id="homeFaqTitle">Vragen voor het boeken</h2>
+        <div class="home-faq-list">
+          <details><summary>Is de transfer privé?</summary><p>Ja. Het voertuig is alleen voor uw groep, zonder tussenstops voor andere reizigers.</p></details>
+          <details><summary>Wat als mijn vlucht vertraagd is?</summary><p>Vul uw vluchtnummer in. Het ophalen wordt afgestemd op de werkelijke aankomsttijd.</p></details>
+          <details><summary>Hoe vind ik mijn chauffeur?</summary><p>Het ontmoetingspunt sturen we vóór de reis via WhatsApp. Uw chauffeur wacht bij de uitgang van de aankomsthal.</p></details>
+          <details><summary>Hoe betaal ik?</summary><p>U betaalt na de rit. Voor het boeken zijn geen online betaling of kaartgegevens nodig.</p></details>
+          <details><summary>Kan ik mijn boeking wijzigen?</summary><p>Ja. Stuur ons via WhatsApp uw boekingsnummer en de nieuwe gegevens.</p></details>
         </div>
       </div>
     </section>
@@ -472,6 +481,6 @@
     <a class="mobile-bar-wa" href="https://wa.me/16838502742" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>WhatsApp</span></a>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/app.js?v=20261212-design-v3"></script>
+  <script src="/assets/app.js?v=20261212-design-v4"></script>
 </body>
 </html>
