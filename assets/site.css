@@ -5215,3 +5215,5 @@ textarea:hover,
   .mobile-bar-wa svg { width: 20px; height: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .mobile-bar { transition: none; } }
+/* Let the hotel finder dropdown extend past the hero. */
+.home-page .hero { overflow: visible; z-index: 3; }
