@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-design-v5";
+const buildStamp = "20261212-design-v6";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -334,7 +334,8 @@ const hotelCopy = {
       [`How much is a private transfer to ${h.name}?`, `The Standard Sedan is €${r.prices["standard-sedan"]} and the VIP Van is €${r.prices["vip-van"]} for the whole vehicle, one way.`],
       ["Do I pay in advance?", "No online payment is needed. You pay after the ride unless another arrangement is confirmed."],
       ["What if my flight is delayed?", "Add your flight number. The pickup is planned around the real arrival time, so a delay does not mean a missed transfer."],
-      ["Can I get a child seat?", "Yes. Add the number of child seats in the booking form."]
+      ["Can I get a child seat?", "Yes. Add the number of child seats in the booking form."],
+      ["Can I cancel for free?", "Yes, up to 24 hours before your pickup time."]
     ],
     nearbyH: (h) => `Other hotels in ${h.area}`,
     routeLink: (r) => `All transfers to ${r.destination}`,
@@ -367,7 +368,8 @@ const hotelCopy = {
       [`Was kostet der Privattransfer zum ${h.name}?`, `Standard Sedan ${r.prices["standard-sedan"]} €, VIP Van ${r.prices["vip-van"]} € – pro Fahrzeug, einfache Fahrt.`],
       ["Muss ich im Voraus bezahlen?", "Nein. Bezahlt wird nach der Fahrt, sofern nichts anderes vereinbart ist."],
       ["Was passiert bei Flugverspätung?", "Mit Ihrer Flugnummer wird die Abholung an die tatsächliche Ankunftszeit angepasst."],
-      ["Gibt es Kindersitze?", "Ja. Geben Sie die Anzahl der Kindersitze im Buchungsformular an."]
+      ["Gibt es Kindersitze?", "Ja. Geben Sie die Anzahl der Kindersitze im Buchungsformular an."],
+      ["Kann ich kostenlos stornieren?", "Ja, bis 24 Stunden vor der Abholzeit."]
     ],
     nearbyH: (h) => `Weitere Hotels in ${h.area}`,
     routeLink: (r) => `Alle Transfers nach ${r.destination}`,
@@ -400,7 +402,8 @@ const hotelCopy = {
       [`Ile kosztuje prywatny transfer do hotelu ${h.name}?`, `Standard Sedan kosztuje ${r.prices["standard-sedan"]} €, a VIP Van ${r.prices["vip-van"]} € za cały pojazd w jedną stronę.`],
       ["Czy trzeba płacić z góry?", "Nie. Płatność po przejeździe, chyba że ustalono inaczej."],
       ["Co jeśli lot się opóźni?", "Dzięki numerowi lotu odbiór jest planowany według faktycznej godziny przylotu."],
-      ["Czy jest fotelik dziecięcy?", "Tak. Podaj liczbę fotelików w formularzu rezerwacji."]
+      ["Czy jest fotelik dziecięcy?", "Tak. Podaj liczbę fotelików w formularzu rezerwacji."],
+      ["Czy mogę anulować bezpłatnie?", "Tak, do 24 godzin przed godziną odbioru."]
     ],
     nearbyH: (h) => `Inne hotele: ${h.area}`,
     routeLink: (r) => `Wszystkie transfery: ${r.destination}`,
@@ -433,7 +436,8 @@ const hotelCopy = {
       [`Wat kost een privétransfer naar ${h.name}?`, `De Standard Sedan kost €${r.prices["standard-sedan"]} en de VIP Van €${r.prices["vip-van"]} voor het hele voertuig, enkele reis.`],
       ["Moet ik vooraf betalen?", "Nee. U betaalt na de rit, tenzij anders afgesproken."],
       ["Wat als mijn vlucht vertraagd is?", "Met uw vluchtnummer wordt het ophalen afgestemd op de werkelijke aankomsttijd."],
-      ["Is er een kinderzitje?", "Ja. Geef het aantal kinderzitjes op in het boekingsformulier."]
+      ["Is er een kinderzitje?", "Ja. Geef het aantal kinderzitjes op in het boekingsformulier."],
+      ["Kan ik gratis annuleren?", "Ja, tot 24 uur voor de ophaaltijd."]
     ],
     nearbyH: (h) => `Andere hotels in ${h.area}`,
     routeLink: (r) => `Alle transfers naar ${r.destination}`,
@@ -466,7 +470,8 @@ const hotelCopy = {
       [`Сколько стоит частный трансфер в ${h.name}?`, `Standard Sedan — ${r.prices["standard-sedan"]} €, VIP Van — ${r.prices["vip-van"]} € за автомобиль в одну сторону.`],
       ["Нужно ли платить заранее?", "Нет. Оплата после поездки, если не согласовано иное."],
       ["Что если рейс задержится?", "По номеру рейса встреча планируется на фактическое время прилёта."],
-      ["Есть ли детские кресла?", "Да. Укажите количество детских кресел в форме бронирования."]
+      ["Есть ли детские кресла?", "Да. Укажите количество детских кресел в форме бронирования."],
+      ["Можно отменить бесплатно?", "Да, за 24 часа до времени подачи."]
     ],
     nearbyH: (h) => `Другие отели: ${h.area}`,
     routeLink: (r) => `Все трансферы: ${r.destination}`,
@@ -1254,9 +1259,9 @@ const trustCopy = {
     steps: [["Choose route and car", "Pick your area or hotel, the date and the number of passengers."], ["Send your details", "Add your flight number and hotel. It takes about a minute."], ["Get confirmation on WhatsApp", "We confirm the pickup time and meeting point before your trip."], ["Meet your driver", "Your driver meets you at arrivals and takes you to the hotel."]],
     payTitle: "Pay after the ride",
     payText: "No card details and no prepayment. You see the full price before you book and pay when you arrive.",
-    payPoints: ["Price fixed per vehicle", "No online card needed", "Flight number tracked"],
+    payPoints: ["Price fixed per vehicle", "No online card needed", "Free cancellation up to 24 hours before pickup"],
     faqTitle: "Questions before you book",
-    faq: [["Is the transfer private?", "Yes. The vehicle is only for your group. There are no shared stops on the way."], ["What if my flight is delayed?", "Add your flight number to the booking. Your pickup is planned around the real arrival time."], ["How do I find my driver?", "We send the meeting point on WhatsApp before your trip. Your driver meets you at the arrivals exit."], ["How do I pay?", "You pay after the ride. No online payment or card details are needed to book."], ["Can I change my booking?", "Yes. Send us a WhatsApp message with your booking reference and the new details."]]
+    faq: [["Is the transfer private?", "Yes. The vehicle is only for your group. There are no shared stops on the way."], ["What if my flight is delayed?", "Add your flight number to the booking. Your pickup is planned around the real arrival time."], ["How do I find my driver?", "We send the meeting point on WhatsApp before your trip. Your driver meets you at the arrivals exit."], ["How do I pay?", "You pay after the ride. No online payment or card details are needed to book."], ["Can I change my booking?", "Yes. Send us a WhatsApp message with your booking reference and the new details."], ["Can I cancel for free?", "Yes. Cancellation is free up to 24 hours before your pickup time. Send us a WhatsApp message with your booking reference."]]
   },
   de: {
     vehiclesTitle: "Ihr Fahrzeug, passend zur Gruppengröße",
@@ -1268,9 +1273,9 @@ const trustCopy = {
     steps: [["Strecke und Fahrzeug wählen", "Region oder Hotel, Datum und Anzahl der Personen auswählen."], ["Details senden", "Flugnummer und Hotel angeben. Das dauert etwa eine Minute."], ["Bestätigung per WhatsApp", "Wir bestätigen Abholzeit und Treffpunkt vor Ihrer Reise."], ["Fahrer treffen", "Ihr Fahrer empfängt Sie in der Ankunftshalle und bringt Sie zum Hotel."]],
     payTitle: "Bezahlung nach der Fahrt",
     payText: "Keine Kartendaten, keine Vorauszahlung. Sie sehen den vollen Preis vor der Buchung und zahlen bei Ankunft.",
-    payPoints: ["Festpreis pro Fahrzeug", "Keine Online-Kartenzahlung", "Flugnummer wird verfolgt"],
+    payPoints: ["Festpreis pro Fahrzeug", "Keine Online-Kartenzahlung", "Kostenlose Stornierung bis 24 Stunden vor Abholung"],
     faqTitle: "Fragen vor der Buchung",
-    faq: [["Ist der Transfer privat?", "Ja. Das Fahrzeug fährt nur Ihre Gruppe, ohne Zwischenstopps für andere Gäste."], ["Was passiert bei Flugverspätung?", "Geben Sie Ihre Flugnummer an. Die Abholung richtet sich nach der tatsächlichen Ankunftszeit."], ["Wie finde ich meinen Fahrer?", "Den Treffpunkt senden wir vor der Reise per WhatsApp. Ihr Fahrer wartet am Ausgang der Ankunftshalle."], ["Wie bezahle ich?", "Sie zahlen nach der Fahrt. Für die Buchung sind keine Online-Zahlung und keine Kartendaten nötig."], ["Kann ich meine Buchung ändern?", "Ja. Schicken Sie uns per WhatsApp Ihre Buchungsnummer und die neuen Angaben."]]
+    faq: [["Ist der Transfer privat?", "Ja. Das Fahrzeug fährt nur Ihre Gruppe, ohne Zwischenstopps für andere Gäste."], ["Was passiert bei Flugverspätung?", "Geben Sie Ihre Flugnummer an. Die Abholung richtet sich nach der tatsächlichen Ankunftszeit."], ["Wie finde ich meinen Fahrer?", "Den Treffpunkt senden wir vor der Reise per WhatsApp. Ihr Fahrer wartet am Ausgang der Ankunftshalle."], ["Wie bezahle ich?", "Sie zahlen nach der Fahrt. Für die Buchung sind keine Online-Zahlung und keine Kartendaten nötig."], ["Kann ich meine Buchung ändern?", "Ja. Schicken Sie uns per WhatsApp Ihre Buchungsnummer und die neuen Angaben."], ["Kann ich kostenlos stornieren?", "Ja. Bis 24 Stunden vor der Abholzeit ist die Stornierung kostenlos. Schicken Sie uns Ihre Buchungsnummer per WhatsApp."]]
   },
   pl: {
     vehiclesTitle: "Samochód dobrany do liczby osób",
@@ -1282,9 +1287,9 @@ const trustCopy = {
     steps: [["Wybierz trasę i auto", "Wybierz okolicę lub hotel, datę i liczbę osób."], ["Wyślij szczegóły", "Podaj numer lotu i hotel. To zajmuje około minuty."], ["Potwierdzenie przez WhatsApp", "Potwierdzamy godzinę odbioru i miejsce spotkania przed podróżą."], ["Spotkaj kierowcę", "Kierowca czeka w hali przylotów i zawozi Cię do hotelu."]],
     payTitle: "Płatność po przejeździe",
     payText: "Bez danych karty i bez przedpłaty. Pełną cenę widzisz przed rezerwacją, a płacisz po przyjeździe.",
-    payPoints: ["Stała cena za pojazd", "Bez płatności kartą online", "Śledzimy numer lotu"],
+    payPoints: ["Stała cena za pojazd", "Bez płatności kartą online", "Bezpłatna anulacja do 24 godzin przed odbiorem"],
     faqTitle: "Pytania przed rezerwacją",
-    faq: [["Czy transfer jest prywatny?", "Tak. Pojazd jest tylko dla Twojej grupy, bez przystanków dla innych pasażerów."], ["Co jeśli lot się opóźni?", "Podaj numer lotu w rezerwacji. Odbiór planujemy według faktycznej godziny przylotu."], ["Jak znajdę kierowcę?", "Miejsce spotkania wysyłamy przez WhatsApp przed podróżą. Kierowca czeka przy wyjściu z hali przylotów."], ["Jak zapłacić?", "Płacisz po przejeździe. Do rezerwacji nie potrzeba płatności online ani danych karty."], ["Czy mogę zmienić rezerwację?", "Tak. Wyślij nam na WhatsApp numer rezerwacji i nowe szczegóły."]]
+    faq: [["Czy transfer jest prywatny?", "Tak. Pojazd jest tylko dla Twojej grupy, bez przystanków dla innych pasażerów."], ["Co jeśli lot się opóźni?", "Podaj numer lotu w rezerwacji. Odbiór planujemy według faktycznej godziny przylotu."], ["Jak znajdę kierowcę?", "Miejsce spotkania wysyłamy przez WhatsApp przed podróżą. Kierowca czeka przy wyjściu z hali przylotów."], ["Jak zapłacić?", "Płacisz po przejeździe. Do rezerwacji nie potrzeba płatności online ani danych karty."], ["Czy mogę zmienić rezerwację?", "Tak. Wyślij nam na WhatsApp numer rezerwacji i nowe szczegóły."], ["Czy mogę anulować bezpłatnie?", "Tak. Anulacja jest bezpłatna do 24 godzin przed godziną odbioru. Wyślij nam numer rezerwacji przez WhatsApp."]]
   },
   ru: {
     vehiclesTitle: "Автомобиль под размер вашей группы",
@@ -1296,9 +1301,9 @@ const trustCopy = {
     steps: [["Выберите маршрут и машину", "Укажите район или отель, дату и число пассажиров."], ["Отправьте данные", "Добавьте номер рейса и отель. Это займёт около минуты."], ["Подтверждение в WhatsApp", "Мы подтверждаем время и место встречи до поездки."], ["Встреча с водителем", "Водитель встречает вас в зоне прилёта и везёт в отель."]],
     payTitle: "Оплата после поездки",
     payText: "Без данных карты и без предоплаты. Вы видите полную цену до бронирования и платите по прибытии.",
-    payPoints: ["Фиксированная цена за машину", "Без оплаты картой онлайн", "Отслеживаем номер рейса"],
+    payPoints: ["Фиксированная цена за машину", "Без оплаты картой онлайн", "Бесплатная отмена за 24 часа до подачи"],
     faqTitle: "Вопросы перед бронированием",
-    faq: [["Трансфер индивидуальный?", "Да. Машина только для вашей группы, без остановок для других пассажиров."], ["Что если рейс задержится?", "Укажите номер рейса. Встреча планируется на фактическое время прилёта."], ["Как найти водителя?", "Место встречи пришлём в WhatsApp до поездки. Водитель ждёт у выхода из зоны прилёта."], ["Как оплатить?", "Оплата после поездки. Для бронирования не нужны онлайн-оплата и данные карты."], ["Можно изменить бронирование?", "Да. Напишите нам в WhatsApp номер брони и новые данные."]]
+    faq: [["Трансфер индивидуальный?", "Да. Машина только для вашей группы, без остановок для других пассажиров."], ["Что если рейс задержится?", "Укажите номер рейса. Встреча планируется на фактическое время прилёта."], ["Как найти водителя?", "Место встречи пришлём в WhatsApp до поездки. Водитель ждёт у выхода из зоны прилёта."], ["Как оплатить?", "Оплата после поездки. Для бронирования не нужны онлайн-оплата и данные карты."], ["Можно изменить бронирование?", "Да. Напишите нам в WhatsApp номер брони и новые данные."], ["Можно отменить бесплатно?", "Да. Отмена бесплатна за 24 часа до времени подачи. Напишите нам номер брони в WhatsApp."]]
   },
   nl: {
     vehiclesTitle: "Uw auto, gekozen op groepsgrootte",
@@ -1310,9 +1315,9 @@ const trustCopy = {
     steps: [["Kies route en auto", "Kies uw regio of hotel, de datum en het aantal personen."], ["Stuur uw gegevens", "Vul uw vluchtnummer en hotel in. Dat duurt ongeveer een minuut."], ["Bevestiging via WhatsApp", "We bevestigen ophaaltijd en ontmoetingspunt vóór uw reis."], ["Ontmoet uw chauffeur", "Uw chauffeur wacht bij de aankomsthal en brengt u naar het hotel."]],
     payTitle: "Betalen na de rit",
     payText: "Geen kaartgegevens en geen vooruitbetaling. U ziet de volledige prijs vooraf en betaalt bij aankomst.",
-    payPoints: ["Vaste prijs per voertuig", "Geen online kaartbetaling", "Vluchtnummer wordt gevolgd"],
+    payPoints: ["Vaste prijs per voertuig", "Geen online kaartbetaling", "Gratis annuleren tot 24 uur voor ophalen"],
     faqTitle: "Vragen voor het boeken",
-    faq: [["Is de transfer privé?", "Ja. Het voertuig is alleen voor uw groep, zonder tussenstops voor andere reizigers."], ["Wat als mijn vlucht vertraagd is?", "Vul uw vluchtnummer in. Het ophalen wordt afgestemd op de werkelijke aankomsttijd."], ["Hoe vind ik mijn chauffeur?", "Het ontmoetingspunt sturen we vóór de reis via WhatsApp. Uw chauffeur wacht bij de uitgang van de aankomsthal."], ["Hoe betaal ik?", "U betaalt na de rit. Voor het boeken zijn geen online betaling of kaartgegevens nodig."], ["Kan ik mijn boeking wijzigen?", "Ja. Stuur ons via WhatsApp uw boekingsnummer en de nieuwe gegevens."]]
+    faq: [["Is de transfer privé?", "Ja. Het voertuig is alleen voor uw groep, zonder tussenstops voor andere reizigers."], ["Wat als mijn vlucht vertraagd is?", "Vul uw vluchtnummer in. Het ophalen wordt afgestemd op de werkelijke aankomsttijd."], ["Hoe vind ik mijn chauffeur?", "Het ontmoetingspunt sturen we vóór de reis via WhatsApp. Uw chauffeur wacht bij de uitgang van de aankomsthal."], ["Hoe betaal ik?", "U betaalt na de rit. Voor het boeken zijn geen online betaling of kaartgegevens nodig."], ["Kan ik mijn boeking wijzigen?", "Ja. Stuur ons via WhatsApp uw boekingsnummer en de nieuwe gegevens."], ["Kan ik gratis annuleren?", "Ja. Annuleren is gratis tot 24 uur voor de ophaaltijd. Stuur ons uw boekingsnummer via WhatsApp."]]
   }
 };
 
@@ -2042,7 +2047,8 @@ write("cancellation/index.html", legalPage("cancellation", "Cancellation and Cha
 write("transfer-service-conditions/index.html", legalPage("transfer-service-conditions", "Transfer Service Conditions", [
   "Passengers must provide accurate flight, pickup, destination, passenger and luggage information before confirmation.",
   "Child seats, golf bags, extra luggage and special meeting instructions should be added to the request notes.",
-  "AYT Ride does not ask for online card payment in the first phase; payment is handled after the ride unless confirmed otherwise."
+  "AYT Ride does not ask for online card payment; payment is made after the ride unless agreed otherwise.",
+  "Cancellation is free up to 24 hours before the confirmed pickup time. To cancel or change a booking, send the booking reference by WhatsApp."
 ]));
 write("hotel-transfer-partners/index.html", legalPage("hotel-transfer-partners", "Antalya hotel and travel partners", [
   "AYT Ride works with hotels, villas, travel planners and tourism businesses that need a clear private-transfer booking path for guests arriving at Antalya Airport.",
