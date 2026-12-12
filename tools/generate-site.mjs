@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-design-v4";
+const buildStamp = "20261212-design-v5";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -1325,18 +1325,18 @@ const extraIcons = {
 function vehiclesSection(language) {
   const t = trustCopy[language] || trustCopy.en;
   const prices = (id) => Math.min(...catalog.routes.filter((r) => r.available && !r.quoteOnly && r.prices?.[id]).map((r) => r.prices[id]));
-  const cards = catalog.vehicles.map((v) => `<article class="vehicle-card">
+  const cards = catalog.vehicles.map((v) => `<article class="fleet-card">
           <img src="${escapeHtml(v.image)}" alt="${escapeHtml(v.imageAlt || v.name)}" loading="lazy" width="640" height="420">
-          <div class="vehicle-body">
-            <div class="vehicle-top"><h3>${escapeHtml(v.name)}</h3><p class="vehicle-price"><span>${escapeHtml(t.from)}</span> €${prices(v.id)}</p></div>
+          <div class="fleet-body">
+            <div class="fleet-top"><h3>${escapeHtml(v.name)}</h3><p class="fleet-price"><span>${escapeHtml(t.from)}</span> €${prices(v.id)}</p></div>
             <p>${escapeHtml(v.id === "vip-van" ? t.vanText : t.sedanText)}</p>
-            <ul class="vehicle-specs"><li>${extraIcons.user}${v.passengers} ${escapeHtml(t.pax)}</li><li>${extraIcons.bag}${v.luggage} ${escapeHtml(t.bags)}</li></ul>
+            <ul class="fleet-specs"><li>${extraIcons.user}${v.passengers} ${escapeHtml(t.pax)}</li><li>${extraIcons.bag}${v.luggage} ${escapeHtml(t.bags)}</li></ul>
           </div>
         </article>`).join("\n        ");
   return `<section class="vehicles-section" aria-labelledby="vehiclesTitle">
       <div class="shell">
         <div class="section-head compact"><div><h2 id="vehiclesTitle">${escapeHtml(t.vehiclesTitle)}</h2></div><p class="section-copy">${escapeHtml(t.vehiclesIntro)}</p></div>
-        <div class="vehicle-grid">
+        <div class="fleet-grid">
         ${cards}
         </div>
       </div>

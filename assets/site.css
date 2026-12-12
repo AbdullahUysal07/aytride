@@ -5221,18 +5221,18 @@ textarea:hover,
 /* Trust sections (vehicles, steps, pay after ride, FAQ) */
 .vehicles-section { padding: 72px 0; background: #fff; }
 .vehicles-section .section-head h2, .how-section h2, .home-faq h2 { margin: 0; color: #112942; font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.08; }
-.vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.vehicle-card { overflow: hidden; border: 1px solid #d6e2ec; border-radius: 12px; background: #fff; }
-.vehicle-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8eef4; }
-.vehicle-body { padding: 22px 24px 24px; }
-.vehicle-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.vehicle-top h3 { margin: 0; color: #112942; font-size: 1.35rem; }
-.vehicle-price { margin: 0; color: #087452; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.vehicle-price span { color: #667085; font-size: .8rem; font-weight: 600; }
-.vehicle-body > p { margin: 8px 0 16px; color: #475467; }
-.vehicle-specs { display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; color: #23415f; font-weight: 700; }
-.vehicle-specs li { display: flex; align-items: center; gap: 7px; }
-.vehicle-specs svg { width: 20px; height: 20px; color: #0e8a62; }
+.fleet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.fleet-card { overflow: hidden; border: 1px solid #d6e2ec; border-radius: 12px; background: #fff; }
+.fleet-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8eef4; }
+.fleet-body { padding: 22px 24px 24px; }
+.fleet-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fleet-top h3 { margin: 0; color: #112942; font-size: 1.35rem; }
+.fleet-price { margin: 0; color: #087452; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fleet-price span { color: #667085; font-size: .8rem; font-weight: 600; }
+.fleet-body > p { margin: 8px 0 16px; color: #475467; }
+.fleet-specs { display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; color: #23415f; font-weight: 700; }
+.fleet-specs li { display: flex; align-items: center; gap: 7px; }
+.fleet-specs svg { width: 20px; height: 20px; color: #0e8a62; }
 
 .how-section { padding: 76px 0; background: #f4f7fb; }
 .how-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -5266,12 +5266,12 @@ textarea:hover,
 .home-faq-list p { margin: 0 0 18px; color: #475467; line-height: 1.6; }
 
 @media (max-width: 860px) {
-  .vehicle-grid, .how-grid, .home-faq-grid { grid-template-columns: 1fr; }
+  .fleet-grid, .how-grid, .home-faq-grid { grid-template-columns: 1fr; }
   .how-grid, .home-faq-grid { gap: 28px; }
   .pay-card { position: static; }
 }
 @media (max-width: 720px) {
   .vehicles-section, .how-section, .home-faq { padding: 52px 0; }
-  .vehicle-body { padding: 18px; }
+  .fleet-body { padding: 18px; }
   .pay-card { padding: 24px; }
 }
