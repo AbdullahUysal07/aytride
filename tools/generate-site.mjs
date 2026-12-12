@@ -1232,7 +1232,7 @@ function fareBoard(language) {
             <span class="fare-badge">${uniform ? "" : `${escapeHtml(ui.from)} `}€${minS}</span>
             <div class="fare-overlay">
               <h3>${escapeHtml(regionName)}</h3>
-              <p>${range(km, "km")} · ${range(mins, "min")}</p>
+              <p>${range(km, language === "ru" ? "км" : "km")} · ${range(mins, language === "ru" ? "мин" : "min")}</p>
             </div>
           </div>
           <div class="fare-body">
