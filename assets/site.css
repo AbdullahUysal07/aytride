@@ -5362,3 +5362,11 @@ textarea:hover,
 /* Comfortable tap targets */
 :where(details) > summary { padding-block: 10px; cursor: pointer; }
 .hotel-finder-foot a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
+@media (max-width: 560px) {
+  .price-table { min-width: 0; }
+  .price-table th:nth-child(2), .price-table td:nth-child(2),
+  .price-table th:nth-child(3), .price-table td:nth-child(3) { display: none; }
+  .price-table th, .price-table td { padding: 10px 8px; }
+  .price-table td:first-child, .price-table td:last-child { white-space: normal; }
+  .price-table th:first-child, .price-table td:first-child { position: static; box-shadow: none; }
+}
