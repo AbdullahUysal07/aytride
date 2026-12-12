@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-cards-v2";
+const buildStamp = "20261212-de-v1";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -122,8 +122,8 @@ const languages = {
     confirmationRoute: "Route",
     confirmationVehicle: "Fahrzeug",
     confirmationPrice: "Preis",
-    homeTitle: "AYT Ride - Antalya Flughafentransfer",
-    homeDescription: "Privater Festpreis-Transfer vom Flughafen Antalya nach Lara, Belek, Side, Kemer, Alanya und zu Hotels. WhatsApp-Bestätigung und Zahlung bei Ankunft."
+    homeTitle: "Transfer Flughafen Antalya: Privat & Festpreis ab 27 € | AYT Ride",
+    homeDescription: "Privattransfer vom Flughafen Antalya nach Lara, Belek, Side, Kemer und Alanya zum Festpreis pro Fahrzeug. Barzahlung in Euro beim Fahrer, kostenlose Stornierung bis 24 Stunden vorher."
   },
   pl: {
     homePath: "/pl/",
@@ -766,8 +766,8 @@ function routeSearchSnippet(route, language) {
       description: `Private Antalya Airport to ${destination} transfer: ${route.distanceKm} km, about ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} total per vehicle. Pay after the ride.`
     },
     de: {
-      title: `Antalya Flughafen nach ${shortDestination}: ${route.durationMin} Min, ab ${sedan} | AYT Ride`,
-      description: `Privater Transfer vom Flughafen Antalya nach ${destination}: ${route.distanceKm} km, ca. ${route.durationMin} Min. Sedan ${sedan}, VIP Van ${vip} pro Fahrzeug. Zahlung nach der Fahrt.`
+      title: `Transfer Flughafen Antalya – ${shortDestination}: ab ${route.prices["standard-sedan"]} €, ${route.durationMin} Min | AYT Ride`,
+      description: `Privattransfer vom Flughafen Antalya nach ${destination}: ${route.distanceKm} km, ca. ${route.durationMin} Min. Sedan ${route.prices["standard-sedan"]} €, VIP Van ${route.prices["vip-van"]} € pro Fahrzeug. Bar in Euro nach der Fahrt, bis 24 h kostenlos stornierbar.`
     },
     pl: {
       title: `Lotnisko Antalya – ${destination} transfer | AYT Ride`,
@@ -1598,6 +1598,89 @@ ${footer("ru")}
 }
 // ---------------------------------------------------------------------------
 
+
+// ---- German winter guide ---------------------------------------------------
+const deWinterPath = "/de/ratgeber/ueberwintern-alanya-side-transfer-flughafen-antalya/";
+function deWinterPage() {
+  const byId = (id) => catalog.routes.find((r) => r.id === id && r.available && !r.quoteOnly);
+  const routes = ["side", "kumkoy", "manavgat", "okurcalar", "avsallar", "konakli", "alanya", "mahmutlar"].map(byId).filter(Boolean);
+  const url = `${catalog.baseUrl}${deWinterPath}`;
+  const title = "Überwintern in Alanya und Side: Transfer vom Flughafen Antalya";
+  const description = "Langzeiturlaub im Winter in Alanya oder Side: Entfernung, Fahrzeit und Festpreise für den Privattransfer vom Flughafen Antalya, mit Tipps für viel Gepäck.";
+  const faq = [
+    ["Wie viel Gepäck passt in das Fahrzeug?", "Der Standard Sedan nimmt bis zu 3 Koffer mit, der VIP Van bis zu 6. Für einen Langzeitaufenthalt mit mehr Gepäck ist der VIP Van die bessere Wahl."],
+    ["Kann ich die Rückfahrt Monate im Voraus buchen?", "Ja. Sie können Hin- und Rückfahrt in einer Anfrage senden. Den Abholzeitpunkt bestätigen wir vor der Rückreise noch einmal per WhatsApp."],
+    ["Wie wird bezahlt?", "Bar in Euro beim Fahrer nach der Fahrt. Eine Vorauszahlung oder Kartendaten sind nicht nötig."],
+    ["Kann ich kostenlos stornieren?", "Ja, bis 24 Stunden vor der Abholzeit."]
+  ];
+  const schema = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+    { "@type": "Article", headline: title, inLanguage: "de", url, image: `${catalog.baseUrl}/assets/routes/alanya.jpg`, dateModified: "2026-12-12", publisher: { "@type": "Organization", name: "AYT Ride", url: catalog.baseUrl } },
+    { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }
+  ] });
+  const rows = routes.map((r) => `<tr><td>${routePath(r, "de") ? `<a href="${routePath(r, "de")}">${escapeHtml(r.destination)}</a>` : escapeHtml(r.destination)}</td><td>${r.distanceKm} km</td><td>ca. ${r.durationMin} Min.</td><td>${r.prices["standard-sedan"]} €</td><td>${r.prices["vip-van"]} €</td></tr>`).join("");
+  return `<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Überwintern in Alanya & Side: Transfer ab Flughafen Antalya | AYT Ride</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="${url}">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="${catalog.baseUrl}/assets/routes/alanya.jpg">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="de" href="${url}">
+  <link rel="icon" type="image/svg+xml" href="${favicon()}">
+  <link rel="stylesheet" href="/assets/site.css?v=${buildStamp}">
+  <script src="/assets/catalog.js?v=${buildStamp}"></script>
+  <script type="application/ld+json">${schema}</script>
+</head>
+<body data-route-id="alanya">
+${header("de")}
+  <main>
+    <section class="page-hero route-hero">
+      <div class="shell route-hero-grid">
+        <div class="route-hero-copy">
+          <p class="eyebrow">Ratgeber</p>
+          <h1>${escapeHtml(title)}</h1>
+          <p>Viele Gäste verbringen den Winter mehrere Wochen oder Monate an der Türkischen Riviera, besonders in Alanya und Side. Für die Anreise mit viel Gepäck ist ein privater Transfer direkt vom Flughafen Antalya zur Unterkunft die bequemste Lösung.</p>
+        </div>
+        ${bookingForm("de", "alanya")}
+      </div>
+    </section>
+    <section class="article-wrap">
+      <article class="article route-article">
+        <h2>Entfernung, Fahrzeit und Preise</h2>
+        <p>Festpreise für den Privattransfer vom Flughafen Antalya (AYT), einfache Strecke, pro Fahrzeug.</p>
+        <div class="table-wrap"><table><thead><tr><th>Ziel</th><th>Entfernung</th><th>Fahrzeit</th><th>Sedan (bis 3)</th><th>VIP Van (bis 6)</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <h2>Worauf Sie bei einem langen Aufenthalt achten sollten</h2>
+        <ul>
+          <li><strong>Gepäck:</strong> Wer mehrere Wochen bleibt, reist oft mit zwei oder mehr Koffern pro Person. Wählen Sie dann den VIP Van.</li>
+          <li><strong>Genaue Adresse:</strong> Bei Ferienwohnungen und Residenzen geben Sie bitte Straße und Hausname an, damit der Fahrer direkt vorfährt.</li>
+          <li><strong>Rückfahrt gleich mitbuchen:</strong> Hin- und Rückfahrt lassen sich in einer Anfrage senden. Vor der Abreise bestätigen wir die Zeit noch einmal per WhatsApp.</li>
+          <li><strong>Späte Ankunft:</strong> Mit Ihrer Flugnummer wird die Abholung an die tatsächliche Landezeit angepasst.</li>
+        </ul>
+        <h2>So läuft der Transfer ab</h2>
+        <p>Sie senden die Anfrage mit Flugnummer und Unterkunft. Wir bestätigen Abholzeit und Treffpunkt per WhatsApp. Der Fahrer empfängt Sie am Ausgang der Ankunftshalle und bringt Sie direkt zur Unterkunft. Bezahlt wird bar in Euro nach der Fahrt.</p>
+        <h2>Häufige Fragen</h2>
+        <div class="faq-grid single">${faq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</div>
+        <div class="adjacent-links"><a href="/de/ratgeber/flughafen-antalya-alanya-entfernung-fahrzeit/">Ratgeber Alanya</a><a href="/de/ratgeber/flughafen-antalya-side-entfernung-fahrzeit/">Ratgeber Side</a><a href="/de/flughafen-antalya-transfer-preise/">Alle Transferpreise</a></div>
+      </article>
+    </section>
+  </main>
+${footer("de")}
+  ${mobileBar("de")}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js?v=${buildStamp}"></script>
+</body>
+</html>`;
+}
+// ---------------------------------------------------------------------------
+
 function homePage(language) {
   const l = languages[language];
   const canonical = `${catalog.baseUrl}${l.homePath}`;
@@ -1666,11 +1749,11 @@ ${header(language)}
     <section class="blog-preview">
       <div class="shell">
         <div class="section-head compact">
-          <div><p class="mini-label">${language === "ru" ? "Гид по трансферам" : "Travel guides"}</p><h2>${l.articlesTitle}</h2></div>
-          <a class="section-link" href="${language === "ru" ? ruGuideHub : "/blog/"}">${l.viewBlog}</a>
+          <div><p class="mini-label">${language === "ru" ? "Гид по трансферам" : language === "de" ? "Ratgeber" : "Travel guides"}</p><h2>${l.articlesTitle}</h2></div>
+          <a class="section-link" href="${language === "ru" ? ruGuideHub : language === "de" ? "/de/ratgeber/" : "/blog/"}">${l.viewBlog}</a>
         </div>
         <div class="post-grid" id="homeBlogPreview">
-          ${language === "ru" ? ruGuides.slice(0, 3).map((g) => `<a class="post-card" href="${ruGuideUrl(g)}"><span class="post-card-media"><img src="${g.image}" alt="" loading="lazy"></span><span class="post-card-body"><span class="post-kicker">Гид</span><strong>${escapeHtml(g.title)}</strong><small>${escapeHtml(g.lead.split(". ")[0])}.</small><span class="post-meta">Читать <b aria-hidden="true">→</b></span></span></a>`).join("") : defaultBlogPosts.slice(0, 3).map((post) => blogCard(post)).join("")}
+          ${language === "de" ? [["/de/ratgeber/flughafen-antalya-side-entfernung-fahrzeit/","/assets/routes/side-manavgat.jpg","Flughafen Antalya nach Side: Entfernung & Fahrzeit","Rund 65 km und etwa 60 Minuten. Mit Tipps für Kumköy, Evrenseki und Çolaklı."],["/de/ratgeber/flughafen-antalya-alanya-entfernung-fahrzeit/","/assets/routes/alanya.jpg","Flughafen Antalya nach Alanya: Entfernung & Fahrzeit","Rund 125 km und etwa zwei Stunden, mit Hotelzonen von Okurcalar bis Mahmutlar."],["/de/ratgeber/flughafen-antalya-belek-entfernung-fahrzeit/","/assets/routes/belek-kadriye.jpg","Flughafen Antalya nach Belek: Entfernung & Fahrzeit","Belek und Kadriye in rund 35 Minuten, mit Hinweisen zu Golfgepäck."]].map(([href, img, title, text]) => `<a class="post-card" href="${href}"><span class="post-card-media"><img src="${img}" alt="" loading="lazy"></span><span class="post-card-body"><span class="post-kicker">Ratgeber</span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(text)}</small><span class="post-meta">Weiterlesen <b aria-hidden="true">→</b></span></span></a>`).join("") : language === "ru" ? ruGuides.slice(0, 3).map((g) => `<a class="post-card" href="${ruGuideUrl(g)}"><span class="post-card-media"><img src="${g.image}" alt="" loading="lazy"></span><span class="post-card-body"><span class="post-kicker">Гид</span><strong>${escapeHtml(g.title)}</strong><small>${escapeHtml(g.lead.split(". ")[0])}.</small><span class="post-meta">Читать <b aria-hidden="true">→</b></span></span></a>`).join("") : defaultBlogPosts.slice(0, 3).map((post) => blogCard(post)).join("")}
         </div>
       </div>
     </section>
@@ -2186,6 +2269,7 @@ function sitemap() {
     "/blog/antalya-airport-to-kemer-distance-transfer-time/",
     "/blog/antalya-airport-to-lara-kundu-transfer-time/",
     "/de/ratgeber/",
+    deWinterPath,
     "/de/ratgeber/flughafen-antalya-alanya-entfernung-fahrzeit/",
     "/de/ratgeber/flughafen-antalya-side-entfernung-fahrzeit/",
     "/de/ratgeber/flughafen-antalya-belek-entfernung-fahrzeit/",
@@ -2295,6 +2379,8 @@ hotelLanguages.forEach((language) => {
 
 write(`${ruGuideHub.slice(1)}index.html`, ruGuideHubPage());
 ruGuides.forEach((g) => write(`${ruGuideUrl(g).slice(1)}index.html`, ruGuidePage(g)));
+
+write(`${deWinterPath.slice(1)}index.html`, deWinterPage());
 
 write("sitemap.xml", sitemap());
 write("robots.txt", `User-agent: *
