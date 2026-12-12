@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-de-v1";
+const buildStamp = "20261212-faq-v1";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -1387,11 +1387,23 @@ function howItWorksSection(language) {
     </section>`;
 }
 
+const faqAside = {
+  en: ["Short answers about the pickup, payment and changes. Is your question not here? Ask us on WhatsApp before you book.", "Ask on WhatsApp"],
+  de: ["Kurze Antworten zu Abholung, Bezahlung und Änderungen. Ihre Frage ist nicht dabei? Fragen Sie uns vor der Buchung per WhatsApp.", "Per WhatsApp fragen"],
+  pl: ["Krótkie odpowiedzi o odbiorze, płatności i zmianach. Nie ma tu Twojego pytania? Zapytaj nas na WhatsApp przed rezerwacją.", "Zapytaj na WhatsApp"],
+  ru: ["Коротко о встрече, оплате и изменениях. Не нашли свой вопрос? Напишите нам в WhatsApp до бронирования.", "Спросить в WhatsApp"],
+  nl: ["Korte antwoorden over ophalen, betalen en wijzigen. Staat uw vraag er niet bij? Vraag het ons via WhatsApp voordat u boekt.", "Vraag via WhatsApp"]
+};
+
 function homeFaqSection(language) {
   const t = trustCopy[language] || trustCopy.en;
   return `<section class="home-faq" aria-labelledby="homeFaqTitle">
       <div class="shell home-faq-grid">
-        <h2 id="homeFaqTitle">${escapeHtml(t.faqTitle)}</h2>
+        <div class="home-faq-intro">
+          <h2 id="homeFaqTitle">${escapeHtml(t.faqTitle)}</h2>
+          <p>${escapeHtml(faqAside[language] ? faqAside[language][0] : faqAside.en[0])}</p>
+          <a class="faq-wa" href="https://wa.me/${catalog.business.whatsapp}" target="_blank" rel="noopener">${icons.chat}<span>${escapeHtml(faqAside[language] ? faqAside[language][1] : faqAside.en[1])}</span></a>
+        </div>
         <div class="home-faq-list">
           ${t.faq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("\n          ")}
         </div>
