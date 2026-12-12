@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-design-v6";
+const buildStamp = "20261212-design-v7";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {

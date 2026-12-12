@@ -5275,3 +5275,6 @@ textarea:hover,
   .fleet-body { padding: 18px; }
   .pay-card { padding: 24px; }
 }
+/* Contrast: white text on green needs >= 4.5:1 */
+.fare-book, .pay-cta, .mobile-bar-price { background: #0b7553; }
+.fare-book:hover, .pay-cta:hover { background: #0a6b4c; }
