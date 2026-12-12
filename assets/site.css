@@ -5334,3 +5334,31 @@ textarea:hover,
 .home-faq-list details[open] summary { color: #0b6948; }
 .home-faq-list p { margin: -4px 0 20px; max-width: 62ch; }
 @media (max-width: 860px) { .home-faq-intro { position: static; } .home-faq-list details { padding: 0 18px; } }
+
+/* ---- Mobile compatibility fixes (Dec 2026 audit) ---- */
+/* Price tables: scroll inside their own box, never the page */
+.table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 18px 0 24px; border: 1px solid #dbe4ee; border-radius: 10px; background: #fff; }
+.price-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .95rem; }
+.price-table th, .price-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e8eef5; white-space: nowrap; }
+.price-table thead th { background: #f3f7fb; color: #33465c; font-size: .82rem; font-weight: 800; }
+.price-table tbody tr:last-child td { border-bottom: 0; }
+.price-table td a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 750; }
+@media (max-width: 720px) {
+  .price-table { min-width: 470px; font-size: .9rem; }
+  .price-table th, .price-table td { padding: 10px 11px; }
+  .price-table th:first-child, .price-table td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 #e8eef5; }
+  .price-table thead th:first-child { background: #f3f7fb; }
+}
+/* Long German compound words in the hero */
+.hero-title, .page-hero h1, .route-hero h1, .article h1, .article h2 { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 720px) {
+  .home-page .hero-title { font-size: clamp(2.15rem, 10.5vw, 3rem); }
+}
+/* Tablet header: keep CTA inside the screen */
+@media (min-width: 721px) and (max-width: 960px) {
+  .brand small { display: none; }
+  .nav-links { gap: 12px; }
+}
+/* Comfortable tap targets */
+:where(details) > summary { padding-block: 10px; cursor: pointer; }
+.hotel-finder-foot a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
