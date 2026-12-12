@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-prices-v1";
+const buildStamp = "20261212-ru-v2";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -455,9 +455,9 @@ const hotelCopy = {
     hubH1: "Трансфер из аэропорта Антальи в отель — найдите свой отель",
     hubIntro: "Выберите отель, чтобы увидеть цену, время в пути и форму бронирования. Цена указана за автомобиль, а не за человека.",
     title: (h, r) => `Трансфер аэропорт Анталья – ${h.name} | от ${r.prices["standard-sedan"]} € | AYT Ride`,
-    description: (h, r) => `Частный трансфер из аэропорта Антальи (AYT) в ${h.name} (${h.area}): около ${r.distanceKm} км, ~${r.durationMin} мин. Седан от ${r.prices["standard-sedan"]} €, VIP Van от ${r.prices["vip-van"]} € за автомобиль. Оплата после поездки.`,
+    description: (h, r) => `Частный трансфер из аэропорта Антальи (AYT) в ${h.name} (${placeName(h.area, "ru")}): около ${r.distanceKm} км, ~${r.durationMin} мин. Седан от ${r.prices["standard-sedan"]} €, VIP Van от ${r.prices["vip-van"]} € за автомобиль. Оплата после поездки.`,
     h1: (h) => `Трансфер из аэропорта Антальи в ${h.name} — частный, по фиксированной цене`,
-    intro: (h, r) => `Закажите частный трансфер из аэропорта Антальи (AYT) прямо в ${h.name} (${h.area}). Расстояние около ${r.distanceKm} км, дорога обычно занимает около ${r.durationMin} минут. Цена фиксирована за весь автомобиль, оплата после поездки.`,
+    intro: (h, r) => `Закажите частный трансфер из аэропорта Антальи (AYT) прямо в ${h.name} (${placeName(h.area, "ru")}). Расстояние около ${r.distanceKm} км, дорога обычно занимает около ${r.durationMin} минут. Цена фиксирована за весь автомобиль, оплата после поездки.`,
     factsH: "Трансфер кратко",
     distance: "Расстояние", time: "Время в пути", sedan: "Standard Sedan (до 3)", vip: "VIP Van (до 6)",
     meetH: "Как проходит встреча в аэропорту",
@@ -473,8 +473,8 @@ const hotelCopy = {
       ["Есть ли детские кресла?", "Да. Укажите количество детских кресел в форме бронирования."],
       ["Можно отменить бесплатно?", "Да, за 24 часа до времени подачи."]
     ],
-    nearbyH: (h) => `Другие отели: ${h.area}`,
-    routeLink: (r) => `Все трансферы: ${r.destination}`,
+    nearbyH: (h) => `Другие отели: ${placeName(h.area, "ru")}`,
+    routeLink: (r) => `Все трансферы: ${placeName(r.destination, "ru")}`,
     hubLink: "Найти другой отель",
     disclaimer: (h) => `AYT Ride — независимый сервис частных трансферов и не связан с ${h.name}.`,
     routeBlockH: "Популярные отели на этом маршруте",
@@ -580,7 +580,7 @@ ${header(language)}
           <p class="eyebrow">${escapeHtml(l.eyebrow)}</p>
           <h1>${escapeHtml(t.h1(hotel))}</h1>
           <p>${escapeHtml(t.intro(hotel, route))}</p>
-          ${routeVisual(route)}
+          ${routeVisual(route, language)}
           <div class="route-price-band">
             <span><small>Standard Sedan</small><strong>${money(route.prices["standard-sedan"])} TOTAL</strong></span>
             <span><small>VIP Van</small><strong>${money(route.prices["vip-van"])} TOTAL</strong></span>
@@ -648,7 +648,7 @@ ${header(language)}
     <section class="page-hero"><div class="shell"><p class="eyebrow">${escapeHtml(languages[language].eyebrow)}</p><h1>${heroTitleMarkup(t.hubH1)}</h1><p>${escapeHtml(t.hubIntro)}</p></div></section>
     <section class="article-wrap">
       <article class="article route-article">
-        ${[...groups.values()].map(({ route, items }) => `<h2>${escapeHtml(route.destination)} — ${money(route.prices["standard-sedan"])} ${escapeHtml(t.perVehicle)}</h2>
+        ${[...groups.values()].map(({ route, items }) => `<h2>${escapeHtml(placeName(route.destination, language))} — ${money(route.prices["standard-sedan"])} ${escapeHtml(t.perVehicle)}</h2>
         <div class="adjacent-links">${items.map((hotel) => `<a href="${hotelPath(hotel, language)}">${escapeHtml(hotel.name)}</a>`).join("")}</div>`).join("\n        ")}
         <p><a class="primary-btn" href="${languages[language].homePath}#booking">${escapeHtml(t.book)}</a></p>
       </article>
@@ -742,6 +742,15 @@ function escapeHtml(value) {
     .replace(/'/g, "&#039;");
 }
 
+
+// Russian place names: [nominative, accusative after "в", genitive after "до/из"]
+const ruPlaces = {"Lara / Kundu": ["Лара / Кунду", "Лару / Кунду", "Лары / Кунду"], "Kundu": ["Кунду", "Кунду", "Кунду"], "Belek / Kadriye": ["Белек / Кадрие", "Белек / Кадрие", "Белека / Кадрие"], "Kadriye": ["Кадрие", "Кадрие", "Кадрие"], "Kemer": ["Кемер", "Кемер", "Кемера"], "Tekirova": ["Текирова", "Текирову", "Текировы"], "Çamyuva": ["Чамьюва", "Чамьюву", "Чамьювы"], "Kiriş": ["Кириш", "Кириш", "Кириша"], "Göynük": ["Гёйнюк", "Гёйнюк", "Гёйнюка"], "Beldibi": ["Бельдиби", "Бельдиби", "Бельдиби"], "Side / Manavgat": ["Сиде / Манавгат", "Сиде / Манавгат", "Сиде / Манавгата"], "Manavgat": ["Манавгат", "Манавгат", "Манавгата"], "Çolaklı": ["Чолаклы", "Чолаклы", "Чолаклы"], "Kumköy": ["Кумкёй", "Кумкёй", "Кумкёй"], "Evrenseki": ["Эвренсеки", "Эвренсеки", "Эвренсеки"], "Alanya": ["Аланья", "Аланью", "Аланьи"], "Mahmutlar": ["Махмутлар", "Махмутлар", "Махмутлара"], "Konaklı": ["Конаклы", "Конаклы", "Конаклы"], "Türkler": ["Тюрклер", "Тюрклер", "Тюрклера"], "Avsallar": ["Авсаллар", "Авсаллар", "Авсаллара"], "Okurcalar": ["Окурджалар", "Окурджалар", "Окурджалара"], "Kaleici / Old Town": ["Калеичи (Старый город)", "Калеичи (Старый город)", "Калеичи (Старого города)"], "Konyaalti": ["Коньяалты", "Коньяалты", "Коньяалты"], "Lara": ["Лара", "Лару", "Лары"], "Belek": ["Белек", "Белек", "Белека"], "Side": ["Сиде", "Сиде", "Сиде"], "Sorgun, Manavgat": ["Соргун, Манавгат", "Соргун, Манавгат", "Соргуна, Манавгат"], "Kızılağaç, Manavgat": ["Кызылагач, Манавгат", "Кызылагач, Манавгат", "Кызылагача, Манавгат"], "Antalya Airport (AYT)": ["Аэропорт Анталья (AYT)", "Аэропорт Анталья (AYT)", "Аэропорт Анталья (AYT)"], "Lara Beach": ["пляж Лара", "пляж Лара", "пляж Лара"], "Aksu hotel zone": ["отельная зона Аксу", "отельная зона Аксу", "отельная зона Аксу"], "The Land of Legends area": ["район The Land of Legends", "район The Land of Legends", "район The Land of Legends"], "Belek golf resorts": ["гольф-отели Белека", "гольф-отели Белека", "гольф-отели Белека"], "Kemer centre": ["центр Кемера", "центр Кемера", "центр Кемера"], "Titreyengöl": ["Титренгёль", "Титренгёль", "Титренгёль"], "Ilıca": ["Ылыджа", "Ылыджа", "Ылыджа"], "Side west hotel zone": ["западная отельная зона Сиде", "западная отельная зона Сиде", "западная отельная зона Сиде"], "Kumköy Beach": ["пляж Кумкёй", "пляж Кумкёй", "пляж Кумкёй"], "Evrenseki Beach": ["пляж Эвренсеки", "пляж Эвренсеки", "пляж Эвренсеки"], "Side west resort zone": ["западная курортная зона Сиде", "западная курортная зона Сиде", "западная курортная зона Сиде"], "Alanya centre": ["центр Аланьи", "центр Аланьи", "центр Аланьи"]};
+function placeName(name, language, form = 0) {
+  if (language !== "ru") return name;
+  const forms = ruPlaces[name];
+  return forms ? forms[form] : name;
+}
+
 function money(value) {
   return `€${Number(value).toFixed(0)}`;
 }
@@ -765,8 +774,8 @@ function routeSearchSnippet(route, language) {
       description: `Prywatny transfer z lotniska Antalya do ${destination}: ${route.distanceKm} km, około ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} za pojazd. Płatność po przejeździe.`
     },
     ru: {
-      title: `Анталья – ${destination}: трансфер из аэропорта | AYT Ride`,
-      description: `Частный трансфер из аэропорта Антальи в ${destination}: ${route.distanceKm} км, около ${route.durationMin} мин. Sedan ${sedan}, VIP Van ${vip} за автомобиль. Оплата после поездки.`
+      title: `Трансфер из аэропорта Анталии в ${placeName(destination.split(" / ")[0], "ru", 1)}: ${route.durationMin} мин, от ${sedan} | AYT Ride`,
+      description: `Частный трансфер из аэропорта Анталья (AYT) в ${placeName(destination, "ru", 1)}: ${route.distanceKm} км, около ${route.durationMin} мин. Седан ${sedan}, VIP Van ${vip} за автомобиль. Оплата после поездки.`
     },
     nl: {
       title: `Antalya Airport – ${destination} transfer | AYT Ride`,
@@ -862,7 +871,7 @@ function destinationAreas(route, language) {
     ru: { title: "Популярные отельные и курортные районы", text: "Укажите в форме точный отель или адрес проживания, чтобы правильно подтвердить маршрут и встречу." }
   };
   const item = copy[language] || copy.en;
-  return `<h2>${item.title}</h2><p>${item.text}</p><div class="area-links">${(areas[route.id] || []).map((area) => `<span>${escapeHtml(area)}</span>`).join("")}</div>`;
+  return `<h2>${item.title}</h2><p>${item.text}</p><div class="area-links">${(areas[route.id] || []).map((area) => `<span>${escapeHtml(placeName(area, language))}</span>`).join("")}</div>`;
 }
 
 function routeQuickFacts(route, language) {
@@ -886,14 +895,14 @@ function routeQuickFacts(route, language) {
   </section>`;
 }
 
-function routeVisual(route) {
+function routeVisual(route, language = "en") {
   if (!route.image) return "";
   const alt = route.imageAlt || `${route.destination} private transfer route`;
   return `<figure class="route-visual-card">
             <img src="${escapeHtml(route.image)}" alt="${escapeHtml(alt)}" loading="eager" fetchpriority="high">
             <figcaption>
-              <span>${escapeHtml(route.origin)}</span>
-              <strong>${escapeHtml(route.destination)}</strong>
+              <span>${escapeHtml(placeName(route.origin, language))}</span>
+              <strong>${escapeHtml(placeName(route.destination, language))}</strong>
               <small>${route.distanceKm} km / ${route.durationMin} min</small>
             </figcaption>
           </figure>`;
@@ -929,7 +938,7 @@ function footer(language) {
   const priorityRouteLinks = ["lara", "belek", "kemer", "side", "alanya"]
     .map((id) => commercialRoutes.find((route) => route.id === id))
     .filter((route) => route && routePath(route, language))
-    .map((route) => `<a href="${routePath(route, language)}">${escapeHtml(route.destination.split(" / ")[0])}</a>`)
+    .map((route) => `<a href="${routePath(route, language)}">${escapeHtml(placeName(route.destination.split(" / ")[0], language))}</a>`)
     .join("");
   return `
   <footer class="footer">
@@ -943,7 +952,8 @@ function footer(language) {
         <a href="mailto:${catalog.business.bookingEmail}">${catalog.business.bookingEmail}</a>
         <a href="https://wa.me/${catalog.business.whatsapp}" target="_blank" rel="noopener">WhatsApp ${catalog.business.displayWhatsapp}</a>
         <a href="${(hotelCopy[language] || hotelCopy.en).hubPath}">${({ de: "Hoteltransfers", ru: "Трансфер в отели", pl: "Transfery do hoteli", nl: "Hoteltransfers" })[language] || "Hotel transfers"}</a>
-        <a href="/about/">About</a>
+${language === "ru" ? `        <a href="${ruGuideHub}">Гид</a>
+` : ""}        <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
@@ -968,7 +978,7 @@ function bookingForm(language, routeId = "") {
   const l = languages[language];
   const route = catalog.routes.find((item) => item.id === routeId);
   const places = [...new Set(catalog.routes.flatMap((item) => [item.origin || "Antalya Airport (AYT)", item.destination]).filter(Boolean))];
-  const options = (selected) => places.map((place) => `<option value="${escapeHtml(place)}"${place === selected ? " selected" : ""}>${escapeHtml(place)}</option>`).join("");
+  const options = (selected) => places.map((place) => `<option value="${escapeHtml(place)}"${place === selected ? " selected" : ""}>${escapeHtml(placeName(place, language))}</option>`).join("");
   return `
     <section class="booking-card" id="booking" aria-labelledby="bookingTitle" data-nosnippet>
       <div class="booking-card-head">
@@ -1226,7 +1236,7 @@ function fareBoard(language) {
           <button type="button" class="fare-book" data-route="${lead.id}">${escapeHtml(ui.book)}</button>
           <nav class="fare-stops" aria-label="${escapeHtml(regionName)}">${routes.map((r) => {
             const href = routePath(r, language) || routePath(r, "en");
-            const label = `${r.destination}${uniform ? "" : ` €${r.prices["standard-sedan"]}`}`;
+            const label = `${placeName(r.destination, language)}${uniform ? "" : ` €${r.prices["standard-sedan"]}`}`;
             return href ? `<a href="${href}">${escapeHtml(label)}</a>` : `<span>${escapeHtml(label)}</span>`;
           }).join("")}</nav>
         </article>`;
@@ -1387,6 +1397,199 @@ function homeFaqSchema(language) {
 }
 // ---------------------------------------------------------------------------
 
+
+// ---- Russian guides (/ru/gid/) --------------------------------------------
+const ruGuideHub = "/ru/gid/";
+const ruGuides = [
+  {
+    slug: "kak-dobratsya-iz-aeroporta-antalii-v-kemer",
+    route: "kemer", image: "/assets/routes/kemer.jpg",
+    stops: ["beldibi", "goynuk", "kemer", "kiris", "camyuva", "tekirova"],
+    title: "Как добраться из аэропорта Анталии в Кемер",
+    lead: "Кемер находится к западу от Антальи, между горами Тавр и морем. От аэропорта до центра Кемера около 58 км, на машине это примерно час. Дорога идёт по прибрежной трассе D400 и проходит через тоннели.",
+    area: "Кемерский район растянут вдоль побережья: сначала Бельдиби и Гёйнюк, затем центр Кемера, Кириш, Чамьюва и Текирова. Чем дальше отель на запад, тем дольше дорога, поэтому при бронировании указывайте точное название отеля.",
+    tips: ["Тоннели на трассе D400 делают дорогу в Кемер быстрой, но летом днём на въезде в Анталью бывают пробки.", "Для Текировы и Чамьювы закладывайте больше времени на обратную дорогу в аэропорт."]
+  },
+  {
+    slug: "kak-dobratsya-iz-aeroporta-antalii-v-belek",
+    route: "belek", image: "/assets/routes/belek-kadriye.jpg",
+    stops: ["belek", "kadriye"],
+    title: "Как добраться из аэропорта Анталии в Белек",
+    lead: "Белек — ближайший к аэропорту крупный курорт с большими отелями и гольф-полями. До Белека и Кадрие около 30–33 км, дорога занимает примерно 35 минут.",
+    area: "Отели Белека и Кадрие стоят вдоль длинного пляжа, а в Кадрие находится парк The Land of Legends. Многие отели расположены далеко от главной дороги, поэтому точное название отеля помогает водителю подъехать прямо ко входу.",
+    tips: ["Если везёте гольф-сумки или много багажа, выбирайте VIP Van.", "Белек близко к аэропорту, поэтому обратный трансфер можно заказывать позже, чем из Кемера или Аланьи."]
+  },
+  {
+    slug: "kak-dobratsya-iz-aeroporta-antalii-v-side",
+    route: "side", image: "/assets/routes/side-manavgat.jpg",
+    stops: ["side", "manavgat", "kumkoy", "colakli", "evrenseki"],
+    title: "Как добраться из аэропорта Анталии в Сиде",
+    lead: "Сиде лежит к востоку от Антальи, рядом с античным городом Сиде и Манавгатом. От аэропорта до Сиде около 65 км, дорога занимает примерно час.",
+    area: "Отели этого района находятся в Кумкёе, Эвренсеки, Чолаклы, Титренгёле и в самом Сиде. Западные районы ближе к аэропорту, поэтому трансфер туда дешевле.",
+    tips: ["Укажите, в какой части Сиде ваш отель: от этого зависят цена и время в пути.", "Для семей с детскими креслами и колясками удобнее VIP Van."]
+  },
+  {
+    slug: "kak-dobratsya-iz-aeroporta-antalii-v-alanyu",
+    route: "alanya", image: "/assets/routes/alanya.jpg",
+    stops: ["okurcalar", "avsallar", "turkler", "konakli", "alanya", "mahmutlar"],
+    title: "Как добраться из аэропорта Анталии в Аланью",
+    lead: "Аланья — самый дальний крупный курорт побережья. От аэропорта Анталии до центра Аланьи около 125 км, дорога занимает примерно два часа.",
+    area: "По пути находятся Окурджалар, Авсаллар, Тюрклер и Конаклы, а за центром Аланьи — Махмутлар. Ближние посёлки дешевле и быстрее, Махмутлар — самая дальняя точка маршрута. В Аланью также летают через аэропорт Газипаша, но рейсов туда меньше, чем в Анталью.",
+    tips: ["Дорога длинная, поэтому в машине с детьми особенно важны детские кресла — укажите их в заявке.", "На обратный трансфер из Аланьи закладывайте больше времени, чем из Белека или Лары."]
+  },
+  {
+    slug: "kak-dobratsya-iz-aeroporta-antalii-v-laru",
+    route: "lara", image: "/assets/routes/lara-kundu.jpg",
+    stops: ["lara", "kundu", "oldtown", "konyaalti"],
+    title: "Как добраться из аэропорта Анталии в Лару и Кунду",
+    lead: "Лара и Кунду ближе всего к аэропорту: до отелей на пляже Лара около 14–16 км, это 20–25 минут. Отсюда же быстро добраться до центра Анталии, Калеичи и Коньяалты.",
+    area: "На пляже Лара и в Кунду стоят большие отели, многие — недалеко друг от друга. Калеичи — старый город в центре Анталии, Коньяалты — городской пляж на западе.",
+    tips: ["Короткая дорога удобна для ночных прилётов: через полчаса вы уже в отеле.", "В старом городе Калеичи узкие улицы, поэтому водитель может высадить вас у ближайшего удобного места."]
+  },
+  {
+    slug: "transfer-iz-aeroporta-antalii-na-novyy-god",
+    route: null, image: "/assets/ayt-ride-transfer.jpg",
+    stops: ["lara", "belek", "kemer", "side", "alanya"],
+    title: "Трансфер из аэропорта Анталии на новогодние праздники",
+    lead: "На новогодние праздники в Анталию прилетает много туристов, и машины на популярные даты заканчиваются раньше обычного. Лучше заказать трансфер заранее, сразу после покупки билетов.",
+    area: "Зимой большинство гостей едут в отели Лары, Белека, Кемера, Сиде и Аланьи. Цена трансфера фиксирована за автомобиль и не зависит от праздников.",
+    tips: ["Укажите номер рейса: при задержке встреча переносится на фактическое время прилёта.", "Ночные и ранние рейсы — обычное дело в праздники; водитель встретит вас в любое время.", "Бесплатная отмена возможна за 24 часа до подачи машины."]
+  }
+];
+
+function ruGuideUrl(g) { return `${ruGuideHub}${g.slug}/`; }
+
+function ruGuideFaq(g, routes) {
+  const main = routes.at(0);
+  const faq = [];
+  if (g.route) {
+    faq.push([`Сколько ехать из аэропорта Анталии в ${placeName(main.destination.split(" / ")[0], "ru", 1)}?`, `Обычно около ${main.durationMin} минут, примерно ${main.distanceKm} км. Время зависит от трафика и расположения отеля.`]);
+    faq.push([`Сколько стоит трансфер?`, `Частный трансфер AYT Ride стоит от €${Math.min(...routes.map((r) => r.prices["standard-sedan"]))} за седан и от €${Math.min(...routes.map((r) => r.prices["vip-van"]))} за VIP Van. Цена указана за весь автомобиль, а не за человека.`]);
+  }
+  faq.push(["Нужно ли платить заранее?", "Нет. Оплата после поездки, предоплата и данные карты не нужны."]);
+  faq.push(["Как найти водителя в аэропорту?", "Место встречи мы присылаем в WhatsApp до поездки. Водитель встречает вас у выхода из зоны прилёта."]);
+  faq.push(["Можно ли отменить трансфер?", "Да, бесплатно за 24 часа до времени подачи машины."]);
+  return faq;
+}
+
+function ruGuidePage(g) {
+  const byId = (id) => catalog.routes.find((r) => r.id === id && r.available && !r.quoteOnly);
+  const routes = g.stops.map(byId).filter(Boolean);
+  const main = g.route ? byId(g.route) : null;
+  const url = `${catalog.baseUrl}${ruGuideUrl(g)}`;
+  const faq = ruGuideFaq(g, routes);
+  const minS = Math.min(...routes.map((r) => r.prices["standard-sedan"]));
+  const description = main
+    ? `${g.lead.split(". ")[1] || g.lead} Частный трансфер от €${minS} за автомобиль, оплата после поездки.`
+    : `${g.lead.split(". ")[0]}. Частный трансфер по фиксированной цене от €${minS}, оплата после поездки, бесплатная отмена за 24 часа.`;
+  const schema = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+    { "@type": "Article", headline: g.title, inLanguage: "ru", url, image: `${catalog.baseUrl}${g.image}`, dateModified: "2026-12-12", publisher: { "@type": "Organization", name: "AYT Ride", url: catalog.baseUrl } },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "AYT Ride", item: `${catalog.baseUrl}/ru/` },
+      { "@type": "ListItem", position: 2, name: "Гид по трансферам", item: `${catalog.baseUrl}${ruGuideHub}` },
+      { "@type": "ListItem", position: 3, name: g.title, item: url } ] },
+    { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }
+  ] });
+  const rows = routes.map((r) => `<tr><td>${routePath(r, "ru") ? `<a href="${routePath(r, "ru")}">${escapeHtml(placeName(r.destination, "ru"))}</a>` : escapeHtml(placeName(r.destination, "ru"))}</td><td>${r.distanceKm} км</td><td>~${r.durationMin} мин</td><td>€${r.prices["standard-sedan"]}</td><td>€${r.prices["vip-van"]}</td></tr>`).join("");
+  const others = ruGuides.filter((x) => x.slug !== g.slug).map((x) => `<a href="${ruGuideUrl(x)}">${escapeHtml(x.title)}</a>`).join("");
+  return `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(g.title)} — цена и время | AYT Ride</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:title" content="${escapeHtml(g.title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="${url}">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="${catalog.baseUrl}${g.image}">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="ru" href="${url}">
+  <link rel="icon" type="image/svg+xml" href="${favicon()}">
+  <link rel="stylesheet" href="/assets/site.css?v=${buildStamp}">
+  <script src="/assets/catalog.js?v=${buildStamp}"></script>
+  <script type="application/ld+json">${schema}</script>
+</head>
+<body${main ? ` data-route-id="${main.id}"` : ""}>
+${header("ru")}
+  <main>
+    <section class="page-hero route-hero">
+      <div class="shell route-hero-grid">
+        <div class="route-hero-copy">
+          <p class="eyebrow">Гид по трансферам</p>
+          <h1>${escapeHtml(g.title)}</h1>
+          <p>${escapeHtml(g.lead)}</p>
+        </div>
+        ${bookingForm("ru", main ? main.id : undefined)}
+      </div>
+    </section>
+    <section class="article-wrap">
+      <article class="article route-article">
+        <h2>Цены и время в пути</h2>
+        <p>Цены частного трансфера AYT Ride из аэропорта Анталии (AYT), в одну сторону, за весь автомобиль.</p>
+        <div class="table-wrap"><table><thead><tr><th>Куда</th><th>Расстояние</th><th>Время</th><th>Седан (до 3)</th><th>VIP Van (до 6)</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <h2>${main ? "Где находятся отели" : "Куда едут гости зимой"}</h2>
+        <p>${escapeHtml(g.area)}</p>
+        <h2>Как можно добраться</h2>
+        <ul>
+          <li><strong>Частный трансфер.</strong> Машина только для вашей группы, едет сразу в ваш отель. Цена известна заранее и не меняется в пробке.</li>
+          <li><strong>Групповой трансфер туроператора.</strong> Обычно входит в пакетный тур. Автобус развозит туристов по нескольким отелям, поэтому дорога занимает дольше.</li>
+          <li><strong>Такси в аэропорту.</strong> Едет по счётчику, итоговая сумма зависит от тарифа и дорожной ситуации.</li>
+          <li><strong>Общественный транспорт.</strong> Самый дешёвый вариант, но обычно с пересадкой в городе. С чемоданами и детьми это неудобно.</li>
+        </ul>
+        <h2>Как проходит встреча</h2>
+        <p>Вы оставляете заявку с номером рейса и названием отеля. Мы подтверждаем время и место встречи в WhatsApp. Водитель встречает вас у выхода из зоны прилёта и везёт прямо в отель. Оплата после поездки.</p>
+        <h2>Советы</h2>
+        <ul>${g.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+        <h2>Частые вопросы</h2>
+        <div class="faq-grid single">${faq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</div>
+        <div class="adjacent-links">${main ? `<a href="${routePath(main, "ru")}">Трансфер в ${escapeHtml(placeName(main.destination, "ru", 1))}</a>` : ""}<a href="${hotelCopy.ru.hubPath}">Трансфер в ваш отель</a></div>
+        <h2>Другие статьи</h2>
+        <div class="adjacent-links">${others}</div>
+      </article>
+    </section>
+  </main>
+${footer("ru")}
+  ${mobileBar("ru")}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js?v=${buildStamp}"></script>
+</body>
+</html>`;
+}
+
+function ruGuideHubPage() {
+  const url = `${catalog.baseUrl}${ruGuideHub}`;
+  const cards = ruGuides.map((g) => `<a class="post-card" href="${ruGuideUrl(g)}"><span class="post-card-media"><img src="${g.image}" alt="" loading="lazy"></span><span class="post-card-body"><span class="post-kicker">Гид</span><strong>${escapeHtml(g.title)}</strong><small>${escapeHtml(g.lead.split(". ")[0])}.</small><span class="post-meta">Читать <b aria-hidden="true">→</b></span></span></a>`).join("");
+  return `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гид: как добраться из аэропорта Анталии до отеля | AYT Ride</title>
+  <meta name="description" content="Как добраться из аэропорта Анталии в Кемер, Белек, Сиде, Аланью и Лару: расстояние, время в пути, цены трансфера и советы.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="ru" href="${url}">
+  <link rel="icon" type="image/svg+xml" href="${favicon()}">
+  <link rel="stylesheet" href="/assets/site.css?v=${buildStamp}">
+  <script src="/assets/catalog.js?v=${buildStamp}"></script>
+</head>
+<body>
+${header("ru")}
+  <main>
+    <section class="page-hero"><div class="shell"><p class="eyebrow">AYT Ride</p><h1>Как добраться из аэропорта Анталии до отеля</h1><p>Расстояние, время в пути и цены трансфера по курортам Анталии.</p></div></section>
+    <section class="blog-preview"><div class="shell"><div class="post-grid">${cards}</div></div></section>
+  </main>
+${footer("ru")}
+  <script src="/assets/app.js?v=${buildStamp}"></script>
+</body>
+</html>`;
+}
+// ---------------------------------------------------------------------------
+
 function homePage(language) {
   const l = languages[language];
   const canonical = `${catalog.baseUrl}${l.homePath}`;
@@ -1455,11 +1658,11 @@ ${header(language)}
     <section class="blog-preview">
       <div class="shell">
         <div class="section-head compact">
-          <div><p class="mini-label">Travel guides</p><h2>${l.articlesTitle}</h2></div>
-          <a class="section-link" href="/blog/">${l.viewBlog}</a>
+          <div><p class="mini-label">${language === "ru" ? "Гид по трансферам" : "Travel guides"}</p><h2>${l.articlesTitle}</h2></div>
+          <a class="section-link" href="${language === "ru" ? ruGuideHub : "/blog/"}">${l.viewBlog}</a>
         </div>
         <div class="post-grid" id="homeBlogPreview">
-          ${defaultBlogPosts.slice(0, 3).map((post) => blogCard(post)).join("")}
+          ${language === "ru" ? ruGuides.slice(0, 3).map((g) => `<a class="post-card" href="${ruGuideUrl(g)}"><span class="post-card-media"><img src="${g.image}" alt="" loading="lazy"></span><span class="post-card-body"><span class="post-kicker">Гид</span><strong>${escapeHtml(g.title)}</strong><small>${escapeHtml(g.lead.split(". ")[0])}.</small><span class="post-meta">Читать <b aria-hidden="true">→</b></span></span></a>`).join("") : defaultBlogPosts.slice(0, 3).map((post) => blogCard(post)).join("")}
         </div>
       </div>
     </section>
@@ -1669,7 +1872,7 @@ ${header(language)}
           <p class="eyebrow">${l.eyebrow}</p>
           <h1>${escapeHtml(page.h1)}</h1>
           <p>${escapeHtml(page.intro)}</p>
-          ${routeVisual(route)}
+          ${routeVisual(route, language)}
           <div class="route-price-band">
             <span><small>Standard Sedan</small><strong>${money(sedan)} TOTAL</strong></span>
             <span><small>VIP Van</small><strong>${money(vip)} TOTAL</strong></span>
@@ -1966,6 +2169,8 @@ function sitemap() {
     "/nl/antalya-airport-transfer-prijzen/",
     "/nl/antalya-airport-taxi-of-prive-transfer/",
     ...hotelUrls(),
+    ruGuideHub,
+    ...ruGuides.map((g) => ruGuideUrl(g)),
     "/blog/",
     ...blogPosts.map((post) => `/blog/${post.slug}/`),
     "/blog/antalya-airport-to-alanya-distance-transfer-time/",
@@ -2079,6 +2284,9 @@ hotelLanguages.forEach((language) => {
   write(`${hotelCopy[language].hubPath.slice(1)}index.html`, hotelHubPage(language));
   hotels.forEach((hotel) => write(`${hotelPath(hotel, language).slice(1)}index.html`, hotelPage(hotel, language)));
 });
+
+write(`${ruGuideHub.slice(1)}index.html`, ruGuideHubPage());
+ruGuides.forEach((g) => write(`${ruGuideUrl(g).slice(1)}index.html`, ruGuidePage(g)));
 
 write("sitemap.xml", sitemap());
 write("robots.txt", `User-agent: *

@@ -421,10 +421,15 @@
     e.status.dataset.tone = tone;
   }
 
+  const RU_PLACES = {"Lara / Kundu": "Лара / Кунду", "Kundu": "Кунду", "Belek / Kadriye": "Белек / Кадрие", "Kadriye": "Кадрие", "Kemer": "Кемер", "Tekirova": "Текирова", "Çamyuva": "Чамьюва", "Kiriş": "Кириш", "Göynük": "Гёйнюк", "Beldibi": "Бельдиби", "Side / Manavgat": "Сиде / Манавгат", "Manavgat": "Манавгат", "Çolaklı": "Чолаклы", "Kumköy": "Кумкёй", "Evrenseki": "Эвренсеки", "Alanya": "Аланья", "Mahmutlar": "Махмутлар", "Konaklı": "Конаклы", "Türkler": "Тюрклер", "Avsallar": "Авсаллар", "Okurcalar": "Окурджалар", "Kaleici / Old Town": "Калеичи (Старый город)", "Konyaalti": "Коньяалты", "Lara": "Лара", "Belek": "Белек", "Side": "Сиде", "Sorgun, Manavgat": "Соргун, Манавгат", "Kızılağaç, Manavgat": "Кызылагач, Манавгат", "Antalya Airport (AYT)": "Аэропорт Анталья (AYT)", "Lara Beach": "пляж Лара", "Aksu hotel zone": "отельная зона Аксу", "The Land of Legends area": "район The Land of Legends", "Belek golf resorts": "гольф-отели Белека", "Kemer centre": "центр Кемера", "Titreyengöl": "Титренгёль", "Ilıca": "Ылыджа", "Side west hotel zone": "западная отельная зона Сиде", "Kumköy Beach": "пляж Кумкёй", "Evrenseki Beach": "пляж Эвренсеки", "Side west resort zone": "западная курортная зона Сиде", "Alanya centre": "центр Аланьи"};
+  function placeLabel(place) {
+    return lang() === "ru" && RU_PLACES[place] ? RU_PLACES[place] : place;
+  }
+
   function fillSelect(select, selected) {
     if (!select) return;
     select.innerHTML = places().map((place) => {
-      return `<option value="${place.replace(/"/g, "&quot;")}"${place === selected ? " selected" : ""}>${place}</option>`;
+      return `<option value="${place.replace(/"/g, "&quot;")}"${place === selected ? " selected" : ""}>${placeLabel(place)}</option>`;
     }).join("");
   }
 
