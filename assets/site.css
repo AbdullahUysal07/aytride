@@ -5370,3 +5370,17 @@ textarea:hover,
   .price-table td:first-child, .price-table td:last-child { white-space: normal; }
   .price-table th:first-child, .price-table td:first-child { position: static; box-shadow: none; }
 }
+
+/* Guide & blog booking box */
+.guide-cta { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; margin: 22px 0 30px; padding: 20px 22px; border: 1px solid #cfe5da; border-left: 5px solid #0e8a62; border-radius: 10px; background: #f3faf6; }
+.guide-cta strong { display: block; color: #10263f; font-size: 1.08rem; line-height: 1.3; }
+.guide-cta span { display: block; margin-top: 6px; color: #3d5266; font-size: .92rem; line-height: 1.5; }
+.guide-cta-actions { display: flex; flex-direction: column; gap: 8px; }
+.guide-cta-actions .primary-btn { justify-content: center; margin: 0; text-align: center; }
+.guide-cta-wa { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid #10263f; border-radius: 8px; color: #10263f; font-weight: 800; text-decoration: none; }
+.guide-cta-wa:hover { background: #10263f; color: #fff; }
+@media (max-width: 720px) {
+  .guide-cta { grid-template-columns: 1fr; padding: 16px; }
+  .mobile-bar.is-static { transform: none; }
+  body:has(.mobile-bar.is-static) { padding-bottom: 78px; }
+}

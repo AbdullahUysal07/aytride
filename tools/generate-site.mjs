@@ -5,7 +5,7 @@ import { defaultBlogPosts } from "../server/blog-posts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/public-catalog.json"), "utf8"));
-const buildStamp = "20261212-mobile-v2";
+const buildStamp = "20261212-seo-v3";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const languages = {
@@ -64,7 +64,7 @@ const languages = {
     confirmationRoute: "Route",
     confirmationVehicle: "Vehicle",
     confirmationPrice: "Price",
-    homeTitle: "AYT Ride - Antalya Airport Private Transfer",
+    homeTitle: "AYT Transfer: Antalya Airport Private Transfer from €27 | AYT Ride",
     homeDescription: "Book fixed-price private Antalya Airport transfers to Lara, Belek, Side, Kemer, Alanya and Antalya hotels. WhatsApp confirmation and pay on arrival."
   },
   de: {
@@ -180,7 +180,7 @@ const languages = {
     confirmationRoute: "Trasa",
     confirmationVehicle: "Pojazd",
     confirmationPrice: "Cena",
-    homeTitle: "AYT Ride - Transfer z lotniska Antalya",
+    homeTitle: "Transfer z lotniska Antalya od 27 € – prywatny, stała cena | AYT Ride",
     homeDescription: "Prywatny transfer z lotniska Antalya do Lara, Belek, Side, Kemer, Alanya i hoteli. Stała cena, WhatsApp i płatność po przyjeździe."
   },
   ru: {
@@ -238,7 +238,7 @@ const languages = {
     confirmationRoute: "Маршрут",
     confirmationVehicle: "Автомобиль",
     confirmationPrice: "Цена",
-    homeTitle: "AYT Ride - Трансфер из аэропорта Анталья",
+    homeTitle: "Трансфер из аэропорта Анталии от 27 € – индивидуальный | AYT Ride",
     homeDescription: "Частный трансфер из аэропорта Анталья в Лару, Белек, Сиде, Кемер, Аланью и отели. Фиксированная цена, подтверждение в WhatsApp, оплата наличными в евро водителю."
   },
   nl: {
@@ -296,7 +296,7 @@ const languages = {
     confirmationRoute: "Route",
     confirmationVehicle: "Voertuig",
     confirmationPrice: "Prijs",
-    homeTitle: "AYT Ride - Antalya luchthaven transfer",
+    homeTitle: "Antalya Airport transfer vanaf €27 – privé, vaste prijs | AYT Ride",
     homeDescription: "Prive transfer vanaf Antalya Airport naar Lara, Belek, Side, Kemer, Alanya en hotels. Vaste prijs, WhatsApp en betalen bij aankomst."
   }
 };
@@ -762,7 +762,7 @@ function routeSearchSnippet(route, language) {
   const vip = money(route.prices["vip-van"]);
   const snippets = {
     en: {
-      title: `Antalya Airport to ${shortDestination}: ${route.durationMin} Min, From ${sedan} | AYT Ride`,
+      title: `Antalya Airport to ${shortDestination} Transfer & Taxi – From ${sedan}, ${route.durationMin} Min`,
       description: `Private Antalya Airport to ${destination} transfer: ${route.distanceKm} km, about ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} total per vehicle. Pay after the ride.`
     },
     de: {
@@ -770,7 +770,7 @@ function routeSearchSnippet(route, language) {
       description: `Privattransfer vom Flughafen Antalya nach ${destination}: ${route.distanceKm} km, ca. ${route.durationMin} Min. Sedan ${route.prices["standard-sedan"]} €, VIP Van ${route.prices["vip-van"]} € pro Fahrzeug. Bar in Euro nach der Fahrt, bis 24 h kostenlos stornierbar.`
     },
     pl: {
-      title: `Lotnisko Antalya – ${destination} transfer | AYT Ride`,
+      title: `Transfer lotnisko Antalya – ${destination.split(" / ")[0]}: od ${route.prices["standard-sedan"]} €, ${route.durationMin} min | AYT Ride`,
       description: `Prywatny transfer z lotniska Antalya do ${destination}: ${route.distanceKm} km, około ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} za pojazd. Płatność po przejeździe.`
     },
     ru: {
@@ -778,7 +778,7 @@ function routeSearchSnippet(route, language) {
       description: `Частный трансфер из аэропорта Анталья (AYT) в ${placeName(destination, "ru", 1)}: ${route.distanceKm} км, около ${route.durationMin} мин. Седан ${sedan}, VIP Van ${vip} за автомобиль. Оплата наличными в евро после поездки.`
     },
     nl: {
-      title: `Antalya Airport – ${destination} transfer | AYT Ride`,
+      title: `Transfer Antalya Airport – ${destination.split(" / ")[0]}: vanaf €${route.prices["standard-sedan"]}, ${route.durationMin} min | AYT Ride`,
       description: `Privétransfer van Antalya Airport naar ${destination}: ${route.distanceKm} km, circa ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} per voertuig. Betalen na de rit.`
     }
   };
@@ -1936,6 +1936,21 @@ function routeSeoHubLinks(language) {
   return `<div class="adjacent-links">${(links[language] || links.en).map(([href,label]) => `<a href="${href}">${escapeHtml(label)}</a>`).join("")}</div>`;
 }
 
+function routeTaxiBlock(route, language) {
+  const short = route.id === "lara" ? "Lara Beach" : route.destination.split(" / ")[0];
+  const sedan = money(route.prices["standard-sedan"]);
+  const vip = money(route.prices["vip-van"]);
+  const copy = {
+    en: [`Taxi from Antalya Airport to ${short} or private transfer?`, `Airport taxis in Antalya run on the meter, so the final fare to ${short} depends on traffic, waiting time and night hours, and you queue at the taxi rank after landing. With AYT Ride the price is agreed before you travel: ${sedan} for a sedan or ${vip} for a VIP van, for the whole vehicle. The meeting point is confirmed on WhatsApp, the pickup is planned around your flight number, and you pay the driver in cash in euros after the ride.`],
+    de: [`Taxi vom Flughafen Antalya nach ${short} oder Privattransfer?`, `Flughafentaxis in Antalya fahren mit Taxameter – der Endpreis nach ${short} hängt von Verkehr, Wartezeit und Nachttarif ab, und nach der Landung steht man am Taxistand an. Bei AYT Ride steht der Preis vorher fest: ${route.prices["standard-sedan"]} € im Sedan oder ${route.prices["vip-van"]} € im VIP Van, pro Fahrzeug. Der Treffpunkt wird per WhatsApp bestätigt, bezahlt wird bar in Euro nach der Fahrt.`],
+    ru: [`Такси из аэропорта Анталии в ${placeName(route.destination.split(" / ")[0], "ru", 1)} или трансфер?`, `Такси в аэропорту Анталии работают по счётчику: итоговая цена зависит от пробок, ожидания и ночного тарифа, а после прилёта нужно стоять в очереди. В AYT Ride цена известна заранее: ${sedan} за седан или ${vip} за VIP Van, за весь автомобиль. Место встречи подтверждаем в WhatsApp, оплата наличными в евро водителю после поездки.`]
+  };
+  const item = copy[language];
+  if (!item) return "";
+  return `<h2>${escapeHtml(item[0])}</h2>
+        <p>${escapeHtml(item[1])}</p>`;
+}
+
 function routePage(route, language) {
   const l = languages[language];
   const page = route.content[language];
@@ -2000,6 +2015,7 @@ ${header(language)}
         <p>${article.paymentP}</p>
         <h2>${article.changesH}</h2>
         <p>${article.changesP}</p>
+        ${routeTaxiBlock(route, language)}
         ${routeConversionBlocks(language)}
         <h2>${article.faqH}</h2>
         <div class="faq-grid single">
@@ -2242,6 +2258,7 @@ ${header("en")}
       <p class="mini-label">${post.kicker}</p>
       <h1>${post.title}</h1>
       <p>${post.description}</p>
+      ${blogTopCta(post)}
       ${post.slug === "antalya-airport-transfer-guide"
         ? airportTransferGuideBody()
         : post.body.map(([heading, body]) => `<h2>${heading}</h2><p>${body}</p>`).join("")}
@@ -2251,9 +2268,31 @@ ${header("en")}
     </article>
   </main>
 ${footer("en")}
+  ${guideMobileBar(blogTargetRoute(post) ? `${routePath(blogTargetRoute(post), "en")}#booking` : "/#booking", "Check price")}
   <script src="/assets/app.js?v=${buildStamp}"></script>
 </body>
 </html>`;
+}
+
+function blogTargetRoute(post) {
+  const id = ["side", "alanya", "kemer", "belek", "lara"].find((key) => post.slug.includes(key));
+  return id ? catalog.routes.find((route) => route.id === id) : null;
+}
+
+function guideMobileBar(priceHref, label) {
+  return `<div class="mobile-bar is-visible is-static">
+    <a class="mobile-bar-price" href="${priceHref}">${escapeHtml(label)}</a>
+    <a class="mobile-bar-wa" href="https://wa.me/${catalog.business.whatsapp}" target="_blank" rel="noopener">${icons.chat}<span>WhatsApp</span></a>
+  </div>`;
+}
+
+function blogTopCta(post) {
+  const route = blogTargetRoute(post);
+  if (!route) {
+    return `<aside class="guide-cta"><div><strong>Private Antalya Airport transfer from €27</strong><span>Fixed price per vehicle · Lara, Belek, Kemer, Side, Alanya · pay the driver in cash in euros · free cancellation up to 24 h before pickup</span></div><div class="guide-cta-actions"><a class="primary-btn" href="/antalya-airport-transfer-prices/">See all prices</a><a class="guide-cta-wa" href="https://wa.me/${catalog.business.whatsapp}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></aside>`;
+  }
+  const short = route.id === "lara" ? "Lara Beach" : route.destination.split(" / ")[0];
+  return `<aside class="guide-cta"><div><strong>Antalya Airport to ${escapeHtml(short)} private transfer: ${money(route.prices["standard-sedan"])}</strong><span>Sedan up to 3 people ${money(route.prices["standard-sedan"])} · VIP van up to 6 people ${money(route.prices["vip-van"])} · price per vehicle · pay in cash in euros after the ride · free cancellation up to 24 h before pickup</span></div><div class="guide-cta-actions"><a class="primary-btn" href="${routePath(route, "en")}#booking">Book ${escapeHtml(short)} transfer</a><a class="guide-cta-wa" href="https://wa.me/${catalog.business.whatsapp}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></aside>`;
 }
 
 function sitemap() {

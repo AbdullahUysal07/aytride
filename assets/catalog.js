@@ -81,7 +81,7 @@ window.AYTRideCatalog = {
         "en": {
           "title": "Antalya Airport to Lara Transfer | Price, Time & Taxi Alternative | AYT Ride",
           "description": "Antalya Airport to Lara transfer: about 14 km and 20 minutes. Private sedan from €27, VIP van from €35. Fixed vehicle price, flight details and pay on arrival.",
-          "h1": "Antalya Airport to Lara Transfer — Price, Distance & Transfer Time",
+          "h1": "Antalya Airport to Lara Beach Transfer — Price, Distance & Transfer Time",
           "intro": "Travel from Antalya Airport (AYT) to Lara or Kundu in a private vehicle with a fixed total price. The route is about 14 km and usually takes around 20 minutes, depending on your hotel and traffic. Choose a sedan or VIP van and pay after the ride unless another arrangement is confirmed.",
           "local": "Lara Beach and Kundu are among the closest resort areas to Antalya Airport. Most hotels are around 14–18 km from AYT. Enter your exact hotel or lobby name so the pickup and drop-off can be confirmed accurately.",
           "faq": [

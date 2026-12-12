@@ -2,7 +2,7 @@ export const defaultBlogPosts = [
   {
     slug: "antalya-airport-transfer-guide",
     kicker: "Transfer times and prices",
-    title: "Antalya Airport Transfer Times, Distances and Prices 2026",
+    title: "Antalya Airport Transfer Times 2026: Minutes, Km and Prices to Every Resort",
     description: "Compare Antalya Airport transfer times, distances and fixed vehicle prices for Lara Beach, Belek, Kemer, Side and Alanya.",
     metaLabel: "Route comparison",
     body: [
