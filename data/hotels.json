@@ -7,13 +7,12 @@
   { "slug": "delphin-palace", "name": "Delphin Palace", "route": "lara", "area": "Lara" },
   { "slug": "royal-wings-hotel", "name": "Royal Wings Hotel", "route": "lara", "area": "Lara" },
   { "slug": "royal-holiday-palace", "name": "Royal Holiday Palace", "route": "lara", "area": "Lara" },
-  { "slug": "titanic-beach-lara", "name": "Titanic Beach Lara", "route": "lara", "area": "Lara" },
+  { "slug": "titanic-beach-lara", "name": "Titanic Deluxe Lara", "route": "lara", "area": "Lara" },
   { "slug": "concorde-de-luxe-resort", "name": "Concorde De Luxe Resort", "route": "lara", "area": "Lara" },
   { "slug": "lara-barut-collection", "name": "Lara Barut Collection", "route": "lara", "area": "Lara" },
   { "slug": "limak-lara-de-luxe", "name": "Limak Lara De Luxe", "route": "lara", "area": "Lara" },
   { "slug": "sherwood-exclusive-lara", "name": "Sherwood Exclusive Lara", "route": "lara", "area": "Lara" },
   { "slug": "miracle-resort-hotel", "name": "Miracle Resort Hotel", "route": "lara", "area": "Lara" },
-
   { "slug": "regnum-carya", "name": "Regnum Carya", "route": "belek", "area": "Belek" },
   { "slug": "maxx-royal-belek", "name": "Maxx Royal Belek Golf Resort", "route": "belek", "area": "Belek" },
   { "slug": "rixos-premium-belek", "name": "Rixos Premium Belek", "route": "belek", "area": "Belek" },
@@ -35,7 +34,6 @@
   { "slug": "cullinan-belek", "name": "Cullinan Belek", "route": "belek", "area": "Belek" },
   { "slug": "bellis-deluxe-hotel", "name": "Bellis Deluxe Hotel", "route": "belek", "area": "Belek" },
   { "slug": "the-land-of-legends-kingdom-hotel", "name": "The Land of Legends Kingdom Hotel", "route": "belek", "area": "Belek" },
-
   { "slug": "rixos-sungate", "name": "Rixos Sungate", "route": "beldibi", "area": "Beldibi" },
   { "slug": "rixos-beldibi", "name": "Rixos Beldibi", "route": "beldibi", "area": "Beldibi" },
   { "slug": "akka-antedon", "name": "Akka Antedon", "route": "beldibi", "area": "Beldibi" },
@@ -47,16 +45,23 @@
   { "slug": "rixos-premium-tekirova", "name": "Rixos Premium Tekirova", "route": "tekirova", "area": "Tekirova" },
   { "slug": "amara-dolce-vita", "name": "Amara Dolce Vita", "route": "tekirova", "area": "Tekirova" },
   { "slug": "nirvana-dolce-vita", "name": "Nirvana Dolce Vita", "route": "tekirova", "area": "Tekirova" },
-
   { "slug": "barut-hemera", "name": "Barut Hemera", "route": "side", "area": "Side" },
   { "slug": "barut-b-suites", "name": "Barut B Suites", "route": "side", "area": "Side" },
   { "slug": "ali-bey-resort-sorgun", "name": "Ali Bey Resort Sorgun", "route": "manavgat", "area": "Sorgun, Manavgat" },
   { "slug": "ali-bey-club-manavgat", "name": "Ali Bey Club Manavgat", "route": "manavgat", "area": "Kızılağaç, Manavgat" },
   { "slug": "kamelya-k-club", "name": "Kamelya K Club", "route": "colakli", "area": "Çolaklı" },
-
   { "slug": "granada-luxury-okurcalar", "name": "Granada Luxury Okurcalar", "route": "okurcalar", "area": "Okurcalar" },
   { "slug": "justiniano-deluxe-resort", "name": "Justiniano Deluxe Resort", "route": "okurcalar", "area": "Okurcalar" },
   { "slug": "rubi-platinum-spa-resort", "name": "Rubi Platinum Spa Resort", "route": "avsallar", "area": "Avsallar" },
   { "slug": "granada-luxury-beach", "name": "Granada Luxury Beach", "route": "avsallar", "area": "Avsallar" },
-  { "slug": "aydinbey-gold-dreams", "name": "Aydınbey Gold Dreams", "route": "turkler", "area": "Türkler" }
+  { "slug": "aydinbey-gold-dreams", "name": "Aydınbey Gold Dreams", "route": "turkler", "area": "Türkler" },
+  { "slug": "liberty-hotels-lara", "name": "Liberty Hotels Lara", "route": "kundu", "area": "Kundu" },
+  { "slug": "vikingen-infinity-resort", "name": "Vikingen Infinity Resort", "route": "turkler", "area": "Türkler" },
+  { "slug": "alaiye-resort-spa", "name": "Alaiye Resort & Spa", "route": "turkler", "area": "Türkler" },
+  { "slug": "eftalia-ocean-resort", "name": "Eftalia Ocean Resort", "route": "turkler", "area": "Türkler" },
+  { "slug": "numa-bay-exclusive", "name": "Numa Bay Exclusive Hotel", "route": "turkler", "area": "Türkler" },
+  { "slug": "mukarnas-spa-resort", "name": "Mukarnas Spa Resort", "route": "okurcalar", "area": "Okurcalar" },
+  { "slug": "swandor-kemer", "name": "Swandor Hotels & Resorts Kemer", "route": "kiris", "area": "Kiriş" },
+  { "slug": "kaila-beach-hotel", "name": "Kaila Beach Hotel", "route": "alanya", "area": "Alanya" },
+  { "slug": "white-city-beach-hotel", "name": "White City Beach Hotel", "route": "konakli", "area": "Konaklı" }
 ]
