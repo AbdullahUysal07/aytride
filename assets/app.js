@@ -448,10 +448,10 @@
 
   function routeSelectionDefaults() {
     const route = getRouteById(document.body.dataset.routeId);
-    return {
-      pickup: route?.origin || "Antalya Airport (AYT)",
-      dropoff: route?.destination || "Lara / Kundu"
-    };
+    const airport = route?.origin || "Antalya Airport (AYT)";
+    const resort = route?.destination || "Lara / Kundu";
+    if (document.body.dataset.direction === "to-airport") return { pickup: resort, dropoff: airport };
+    return { pickup: airport, dropoff: resort };
   }
 
   function validateStepOne() {
