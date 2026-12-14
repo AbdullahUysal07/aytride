@@ -763,7 +763,7 @@ function routeSearchSnippet(route, language) {
   const snippets = {
     en: {
       title: `Antalya Airport to ${shortDestination} Transfer & Taxi – From ${sedan}, ${route.durationMin} Min`,
-      description: `Private Antalya Airport to ${destination} transfer: ${route.distanceKm} km, about ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} total per vehicle. Pay after the ride.`
+      description: `Private Antalya Airport to ${destination} transfer: ${route.distanceKm} km, about ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} total per vehicle. Pay after the ride, free cancellation up to 24 h.`
     },
     de: {
       title: `Transfer Flughafen Antalya – ${shortDestination}: ab ${route.prices["standard-sedan"]} €, ${route.durationMin} Min | AYT Ride`,
@@ -771,7 +771,7 @@ function routeSearchSnippet(route, language) {
     },
     pl: {
       title: `Transfer lotnisko Antalya – ${destination.split(" / ")[0]}: od ${route.prices["standard-sedan"]} €, ${route.durationMin} min | AYT Ride`,
-      description: `Prywatny transfer z lotniska Antalya do ${destination}: ${route.distanceKm} km, około ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} za pojazd. Płatność po przejeździe.`
+      description: `Prywatny transfer z lotniska Antalya do ${destination}: ${route.distanceKm} km, około ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} za pojazd. Płatność po przejeździe, bezpłatna anulacja do 24 h.`
     },
     ru: {
       title: `Трансфер из аэропорта Анталии в ${placeName(destination.split(" / ")[0], "ru", 1)}: ${route.durationMin} мин, от ${sedan} | AYT Ride`,
@@ -779,7 +779,7 @@ function routeSearchSnippet(route, language) {
     },
     nl: {
       title: `Transfer Antalya Airport – ${destination.split(" / ")[0]}: vanaf €${route.prices["standard-sedan"]}, ${route.durationMin} min | AYT Ride`,
-      description: `Privétransfer van Antalya Airport naar ${destination}: ${route.distanceKm} km, circa ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} per voertuig. Betalen na de rit.`
+      description: `Privétransfer van Antalya Airport naar ${destination}: ${route.distanceKm} km, circa ${route.durationMin} min. Sedan ${sedan}, VIP Van ${vip} per voertuig. Betalen na de rit, gratis annuleren tot 24 uur.`
     }
   };
   return snippets[language] || snippets.en;
